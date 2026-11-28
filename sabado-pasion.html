@@ -76,7 +76,25 @@ main {
     font-size: 14px;
     letter-spacing: 2px;
     line-height: 1.8;
-    padding: 25px 10px 40px;
+    padding: 25px 10px 20px;
+}
+
+.musica {
+    display: block;
+    margin: 15px auto 40px;
+    background: rgba(0,0,0,0.55);
+    border: 1px solid #d4b574;
+    color: #d4b574;
+    padding: 12px 23px;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    cursor: pointer;
+}
+
+.musica:hover {
+    background: #d4b574;
+    color: #080808;
 }
 
 .volver {
@@ -87,7 +105,7 @@ main {
     padding: 12px 25px;
     font-size: 12px;
     letter-spacing: 2px;
-    margin-top: 20px;
+    margin-top: 10px;
 }
 
 .volver:hover {
@@ -102,12 +120,21 @@ footer {
     letter-spacing: 2px;
     padding: 30px 10px;
 }
+
+#reproductor {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
 </style>
 </head>
 
 <body>
 
 <header>
+
     <a href="index.html">← VOLVER A LA PORTADA</a>
 
     <p class="fecha">JEREZ · SÁBADO DE PASIÓN</p>
@@ -115,6 +142,7 @@ footer {
     <h1>LA PASIÓN DE JEREZ</h1>
 
     <h2>Santísimo Cristo de la Entrega</h2>
+
 </header>
 
 <main>
@@ -129,6 +157,10 @@ footer {
         SANTÍSIMO CRISTO DE LA ENTREGA
     </div>
 
+    <button class="musica" id="botonMusica" onclick="alternarMusica()">
+        ♫ ESCUCHAR MÚSICA
+    </button>
+
     <div style="text-align:center; padding-bottom:40px;">
         <a class="volver" href="index.html">
             REGRESAR A LA PORTADA
@@ -141,5 +173,70 @@ footer {
     EXPOSICIÓN FOTOGRÁFICA · SEMANA SANTA DE JEREZ
 </footer>
 
+<div id="reproductor"></div>
+
+<script>
+let reproductor;
+let reproduccionIniciada = false;
+
+function onYouTubeIframeAPIReady() {
+
+    reproductor = new YT.Player('reproductor', {
+        height: '1',
+        width: '1',
+        videoId: '9QSTnc02yLQ',
+
+        playerVars: {
+            autoplay: 0,
+            controls: 0,
+            playsinline: 1,
+            rel: 0
+        },
+
+        events: {
+            onReady: function() {},
+            onStateChange: function(event) {
+
+                if (event.data === YT.PlayerState.ENDED) {
+                    reproduccionIniciada = false;
+                    document.getElementById('botonMusica').textContent =
+                    '♫ ESCUCHAR MÚSICA';
+                }
+            }
+        }
+    });
+}
+
+function alternarMusica() {
+
+    if (!reproductor || !reproductor.playVideo) {
+        alert('La música todavía se está preparando. Espera unos segundos e inténtalo de nuevo.');
+        return;
+    }
+
+    const boton = document.getElementById('botonMusica');
+
+    if (!reproduccionIniciada) {
+
+        reproductor.playVideo();
+        reproduccionIniciada = true;
+        boton.textContent = 'Ⅱ DETENER MÚSICA';
+
+    } else {
+
+        reproductor.pauseVideo();
+        reproduccionIniciada = false;
+        boton.textContent = '♫ ESCUCHAR MÚSICA';
+
+    }
+}
+
+const etiqueta = document.createElement('script');
+etiqueta.src = 'https://www.youtube.com/iframe_api';
+document.head.appendChild(etiqueta);
+</script>
+
 </body>
 </html>
+
+
