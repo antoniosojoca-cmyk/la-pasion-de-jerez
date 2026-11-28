@@ -5,9 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>La Pasión de Jerez</title>
-
-<meta name="description" content="Una exposición fotográfica de la Semana Santa de Jerez de la Frontera.">
+<title>LA PASIÓN DE JEREZ</title>
 
 <style>
 * {
@@ -19,28 +17,28 @@
 body {
     background: #050505;
     color: #e8e0d1;
-    font-family: Georgia, 'Times New Roman', serif;
+    font-family: Georgia, serif;
 }
 
 .portada {
-    position: relative;
     min-height: 100vh;
-    min-height: 100svh;
     width: 100%;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    overflow: hidden;
-    padding: 45px 7%;
+    align-items: center;
+    text-align: center;
+    padding: 55px 20px 35px;
+
     background-image:
-        linear-gradient(
-            to bottom,
-            rgba(0,0,0,0.48) 0%,
-            transparent 35%,
-            transparent 60%,
-            rgba(0,0,0,0.88) 100%
-        ),
-        url('https://static.grupojoly.com/clip/bc1a7d32-773a-4035-8253-560c7059b1f5_source-aspect-ratio_1600w_0.webp');
+    linear-gradient(
+        to bottom,
+        rgba(0,0,0,0.48) 0%,
+        transparent 35%,
+        transparent 60%,
+        rgba(0,0,0,0.88) 100%
+    ),
+    url('https://static.grupojoly.com/clip/bc1a7d32-773a-4035-8253-560c7059b1f5_source-aspect-ratio_1600w_0.webp');
 
     background-size: cover;
     background-position: center 40%;
@@ -48,60 +46,44 @@ body {
 }
 
 .cabecera {
-    position: relative;
-    z-index: 1;
-    text-align: left;
+    color: #d4b574;
+    font-size: 15px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
 }
 
-.lugar {
-    color: #d4b574;
-    font-size: 11px;
-    letter-spacing: 6px;
-    text-transform: uppercase;
-    margin-bottom: 15px;
+.contenido {
+    margin-top: auto;
+    margin-bottom: auto;
+    padding-top: 100px;
 }
 
 h1 {
     color: #d4b574;
-    font-size: clamp(32px, 5vw, 58px);
+    font-size: clamp(38px, 7vw, 75px);
     font-weight: normal;
-    letter-spacing: 4px;
-    text-shadow: 0 2px 15px #000;
-}
-
-.contenido-inferior {
-    position: relative;
-    z-index: 1;
-    text-align: center;
-    padding-bottom: 25px;
+    letter-spacing: 5px;
+    text-shadow: 0 3px 15px #000;
 }
 
 .frase {
-    color: #f0e7d8;
-    font-size: clamp(17px, 2.5vw, 23px);
-    font-style: italic;
-    line-height: 1.8;
-    text-shadow: 0 2px 12px #000;
-}
-
-.linea {
-    width: 75px;
-    height: 1px;
-    background: #d4b574;
-    margin: 22px auto;
+    max-width: 700px;
+    margin: 25px auto;
+    font-size: clamp(17px, 2.5vw, 22px);
+    line-height: 1.7;
+    text-shadow: 0 2px 8px #000;
 }
 
 .entrada {
     display: inline-block;
-    margin-top: 20px;
-    padding: 16px 35px;
+    margin-top: 25px;
+    padding: 14px 32px;
     border: 1px solid #d4b574;
     color: #d4b574;
     text-decoration: none;
-    font-size: 11px;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    transition: all 0.4s ease;
+    letter-spacing: 3px;
+    font-size: 13px;
+    transition: 0.3s;
 }
 
 .entrada:hover {
@@ -109,40 +91,36 @@ h1 {
     color: #080808;
 }
 
-.pie {
-    color: #c3ae83;
-    font-size: 10px;
-    letter-spacing: 3px;
-    margin-top: 35px;
+.musica {
+    margin-top: 30px;
+    background: rgba(0,0,0,0.55);
+    border: 1px solid #d4b574;
+    color: #d4b574;
+    padding: 12px 23px;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    cursor: pointer;
 }
 
-@media (max-width: 600px) {
-    .portada {
-        padding: 30px 22px;
-        background-position: center center;
-    }
+.musica:hover {
+    background: #d4b574;
+    color: #080808;
+}
 
-    .cabecera {
-        text-align: center;
-    }
+.pie {
+    color: #d4b574;
+    font-size: 12px;
+    letter-spacing: 3px;
+    line-height: 2;
+}
 
-    .lugar {
-        letter-spacing: 4px;
-        font-size: 10px;
-    }
-
-    h1 {
-        font-size: 34px;
-        letter-spacing: 2px;
-    }
-
-    .contenido-inferior {
-        padding-bottom: 15px;
-    }
-
-    .entrada {
-        padding: 15px 25px;
-    }
+#reproductor {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
 }
 </style>
 </head>
@@ -151,33 +129,87 @@ h1 {
 
 <section class="portada">
 
-    <header class="cabecera">
-        <p class="lugar">Jerez de la Frontera</p>
-        <h1>LA PASIÓN DE JEREZ</h1>
-    </header>
+    <div class="cabecera">
+        Jerez de la Frontera
+    </div>
 
-    <div class="contenido-inferior">
+    <div class="contenido">
+
+        <h1>LA PASIÓN DE JEREZ</h1>
 
         <p class="frase">
-            Hay imágenes que no necesitan palabras.<br>
+            Hay imágenes que no necesitan palabras.
             Solo una mirada para sentir toda una Pasión.
         </p>
 
-        <div class="linea"></div>
-
         <a href="sabado-pasion.html" class="entrada">
-            Entrar en la exposición
+            ENTRAR EN LA EXPOSICIÓN
         </a>
 
-        <p class="pie">
-            DEL SÁBADO DE PASIÓN AL DOMINGO DE RESURRECCIÓN
-        </p>
+        <br>
 
+        <button class="musica" id="botonMusica" onclick="alternarMusica()">
+            ♫ ESCUCHAR MÚSICA
+        </button>
+
+    </div>
+
+    <div class="pie">
+        DEL SÁBADO DE PASIÓN AL DOMINGO DE RESURRECCIÓN
     </div>
 
 </section>
 
+<div id="reproductor"></div>
+
+<script>
+let reproductor;
+let reproduccionIniciada = false;
+
+function onYouTubeIframeAPIReady() {
+    reproductor = new YT.Player('reproductor', {
+        height: '1',
+        width: '1',
+        videoId: 'Uq0QTbotmag',
+        playerVars: {
+            autoplay: 0,
+            controls: 0,
+            playsinline: 1,
+            rel: 0
+        },
+        events: {
+            onReady: function() {}
+        }
+    });
+}
+
+function alternarMusica() {
+    if (!reproductor || !reproductor.playVideo) {
+        alert('La música todavía se está preparando. Espera unos segundos e inténtalo de nuevo.');
+        return;
+    }
+
+    const boton = document.getElementById('botonMusica');
+
+    if (!reproduccionIniciada) {
+        reproductor.playVideo();
+        reproduccionIniciada = true;
+        boton.textContent = 'Ⅱ DETENER MÚSICA';
+    } else {
+        reproductor.pauseVideo();
+        reproduccionIniciada = false;
+        boton.textContent = '♫ ESCUCHAR MÚSICA';
+    }
+}
+
+const etiqueta = document.createElement('script');
+etiqueta.src = 'https://www.youtube.com/iframe_api';
+document.head.appendChild(etiqueta);
+</script>
+
 </body>
 </html>
+
+
 
 
