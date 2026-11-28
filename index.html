@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>La Pasión de Jerez</title>
+
+<meta name="description" content="Una exposición fotográfica de la Semana Santa de Jerez de la Frontera.">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #050505;
+    color: #e8e0d1;
+    font-family: Georgia, 'Times New Roman', serif;
+    min-height: 100vh;
+}
+
+.portada {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    padding: 35px 20px;
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(0,0,0,0.30),
+            rgba(0,0,0,0.38) 40%,
+            #050505 100%
+        ),
+        url('portada.jpg') center 40% / cover no-repeat,
+        #050505;
+}
+
+.portada::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        ellipse at center,
+        transparent 15%,
+        rgba(0,0,0,0.30) 100%
+    );
+    pointer-events: none;
+}
+
+.contenido {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.superior {
+    color: #d4b574;
+    font-size: 12px;
+    letter-spacing: 7px;
+    text-transform: uppercase;
+    margin-bottom: 35px;
+}
+
+h1 {
+    color: #d4b574;
+    font-size: clamp(38px, 7vw, 82px);
+    font-weight: normal;
+    letter-spacing: 5px;
+    line-height: 1.15;
+    text-shadow: 0 3px 25px #000;
+}
+
+.linea {
+    width: 100px;
+    height: 1px;
+    background: #d4b574;
+    margin: 30px auto;
+}
+
+.subtitulo {
+    color: #eee5d7;
+    font-size: clamp(17px, 2.5vw, 24px);
+    font-style: italic;
+    line-height: 1.7;
+    text-shadow: 0 2px 12px #000;
+}
+
+.frase {
+    color: #d4b574;
+    font-size: clamp(14px, 2vw, 18px);
+    letter-spacing: 1px;
+    margin-top: 30px;
+    line-height: 1.8;
+    text-shadow: 0 2px 12px #000;
+}
+
+.entrada {
+    display: inline-block;
+    margin-top: 55px;
+    padding: 17px 38px;
+    border: 1px solid #d4b574;
+    color: #d4b574;
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    transition: all 0.4s ease;
+}
+
+.entrada:hover {
+    background: #d4b574;
+    color: #080808;
+}
+
+.pie {
+    position: absolute;
+    z-index: 1;
+    bottom: 25px;
+    left: 0;
+    width: 100%;
+    color: #a99a7c;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    .portada {
+        background-position: center center;
+        padding: 25px 18px 65px;
+    }
+
+    .superior {
+        letter-spacing: 4px;
+        font-size: 10px;
+    }
+
+    h1 {
+        letter-spacing: 2px;
+    }
+
+    .entrada {
+        margin-top: 40px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<section class="portada">
+
+    <div class="contenido">
+
+        <div class="superior">
+            Jerez de la Frontera
+        </div>
+
+        <h1>
+            LA PASIÓN<br>
+            DE JEREZ
+        </h1>
+
+        <div class="linea"></div>
+
+        <p class="subtitulo">
+            Una Semana Santa para contemplar,<br>
+            sentir y recordar.
+        </p>
+
+        <p class="frase">
+            Hay imágenes que no necesitan palabras.<br>
+            Solo una mirada para sentir toda una Pasión.
+        </p>
+
+        <a href="sabado-pasion.html" class="entrada">
+            Entrar en la exposición
+        </a>
+
+    </div>
+
+    <div class="pie">
+        DEL SÁBADO DE PASIÓN AL DOMINGO DE RESURRECCIÓN
+    </div>
+
+</section>
+
+</body>
+</html>
