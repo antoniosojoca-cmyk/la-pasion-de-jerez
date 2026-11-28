@@ -16,107 +16,89 @@
     box-sizing: border-box;
 }
 
-html {
-    scroll-behavior: smooth;
-}
-
 body {
     background: #050505;
     color: #e8e0d1;
     font-family: Georgia, 'Times New Roman', serif;
-    min-height: 100vh;
 }
 
 .portada {
     position: relative;
     min-height: 100vh;
+    min-height: 100svh;
+    width: 100%;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
+    justify-content: space-between;
     overflow: hidden;
-    padding: 35px 20px;
-    background:
+    padding: 45px 7%;
+    background-image:
         linear-gradient(
             to bottom,
-            rgba(0,0,0,0.30),
-            rgba(0,0,0,0.38) 40%,
-            #050505 100%
+            rgba(0,0,0,0.48) 0%,
+            transparent 35%,
+            transparent 60%,
+            rgba(0,0,0,0.88) 100%
         ),
-        url('portada.jpg') center 40% / cover no-repeat,
-        #050505;
+        url('https://static.grupojoly.com/clip/bc1a7d32-773a-4035-8253-560c7059b1f5_source-aspect-ratio_1600w_0.webp');
+
+    background-size: cover;
+    background-position: center 40%;
+    background-repeat: no-repeat;
 }
 
-.portada::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(
-        ellipse at center,
-        transparent 15%,
-        rgba(0,0,0,0.30) 100%
-    );
-    pointer-events: none;
-}
-
-.contenido {
+.cabecera {
     position: relative;
     z-index: 1;
-    width: 100%;
-    max-width: 1000px;
-    margin: auto;
+    text-align: left;
 }
 
-.superior {
+.lugar {
     color: #d4b574;
-    font-size: 12px;
-    letter-spacing: 7px;
+    font-size: 11px;
+    letter-spacing: 6px;
     text-transform: uppercase;
-    margin-bottom: 35px;
+    margin-bottom: 15px;
 }
 
 h1 {
     color: #d4b574;
-    font-size: clamp(38px, 7vw, 82px);
+    font-size: clamp(32px, 5vw, 58px);
     font-weight: normal;
-    letter-spacing: 5px;
-    line-height: 1.15;
-    text-shadow: 0 3px 25px #000;
+    letter-spacing: 4px;
+    text-shadow: 0 2px 15px #000;
 }
 
-.linea {
-    width: 100px;
-    height: 1px;
-    background: #d4b574;
-    margin: 30px auto;
-}
-
-.subtitulo {
-    color: #eee5d7;
-    font-size: clamp(17px, 2.5vw, 24px);
-    font-style: italic;
-    line-height: 1.7;
-    text-shadow: 0 2px 12px #000;
+.contenido-inferior {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding-bottom: 25px;
 }
 
 .frase {
-    color: #d4b574;
-    font-size: clamp(14px, 2vw, 18px);
-    letter-spacing: 1px;
-    margin-top: 30px;
+    color: #f0e7d8;
+    font-size: clamp(17px, 2.5vw, 23px);
+    font-style: italic;
     line-height: 1.8;
     text-shadow: 0 2px 12px #000;
 }
 
+.linea {
+    width: 75px;
+    height: 1px;
+    background: #d4b574;
+    margin: 22px auto;
+}
+
 .entrada {
     display: inline-block;
-    margin-top: 55px;
-    padding: 17px 38px;
+    margin-top: 20px;
+    padding: 16px 35px;
     border: 1px solid #d4b574;
     color: #d4b574;
     text-decoration: none;
-    font-size: 12px;
+    font-size: 11px;
     letter-spacing: 4px;
     text-transform: uppercase;
     transition: all 0.4s ease;
@@ -128,34 +110,38 @@ h1 {
 }
 
 .pie {
-    position: absolute;
-    z-index: 1;
-    bottom: 25px;
-    left: 0;
-    width: 100%;
-    color: #a99a7c;
-    font-size: 11px;
+    color: #c3ae83;
+    font-size: 10px;
     letter-spacing: 3px;
-    text-align: center;
+    margin-top: 35px;
 }
 
 @media (max-width: 600px) {
     .portada {
+        padding: 30px 22px;
         background-position: center center;
-        padding: 25px 18px 65px;
     }
 
-    .superior {
+    .cabecera {
+        text-align: center;
+    }
+
+    .lugar {
         letter-spacing: 4px;
         font-size: 10px;
     }
 
     h1 {
+        font-size: 34px;
         letter-spacing: 2px;
     }
 
+    .contenido-inferior {
+        padding-bottom: 15px;
+    }
+
     .entrada {
-        margin-top: 40px;
+        padding: 15px 25px;
     }
 }
 </style>
@@ -165,40 +151,33 @@ h1 {
 
 <section class="portada">
 
-    <div class="contenido">
+    <header class="cabecera">
+        <p class="lugar">Jerez de la Frontera</p>
+        <h1>LA PASIÓN DE JEREZ</h1>
+    </header>
 
-        <div class="superior">
-            Jerez de la Frontera
-        </div>
-
-        <h1>
-            LA PASIÓN<br>
-            DE JEREZ
-        </h1>
-
-        <div class="linea"></div>
-
-        <p class="subtitulo">
-            Una Semana Santa para contemplar,<br>
-            sentir y recordar.
-        </p>
+    <div class="contenido-inferior">
 
         <p class="frase">
             Hay imágenes que no necesitan palabras.<br>
             Solo una mirada para sentir toda una Pasión.
         </p>
 
+        <div class="linea"></div>
+
         <a href="sabado-pasion.html" class="entrada">
             Entrar en la exposición
         </a>
 
-    </div>
+        <p class="pie">
+            DEL SÁBADO DE PASIÓN AL DOMINGO DE RESURRECCIÓN
+        </p>
 
-    <div class="pie">
-        DEL SÁBADO DE PASIÓN AL DOMINGO DE RESURRECCIÓN
     </div>
 
 </section>
 
 </body>
 </html>
+
+
