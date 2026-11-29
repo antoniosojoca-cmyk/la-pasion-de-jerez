@@ -1,0 +1,331 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Domingo de Ramos | La Pasión de Jerez</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background: #050505;
+    color: #e8e0d1;
+    font-family: Georgia, serif;
+    text-align: center;
+}
+
+header {
+    padding: 28px 15px 12px;
+}
+
+.volver {
+    color: #d4b574;
+    text-decoration: none;
+    font-size: 15px;
+    letter-spacing: 1px;
+}
+
+h1 {
+    color: #d4b574;
+    font-size: clamp(25px, 5vw, 38px);
+    font-weight: normal;
+    margin-top: 25px;
+    letter-spacing: 2px;
+}
+
+.subtitulo {
+    margin-top: 12px;
+    font-size: 17px;
+}
+
+.galeria {
+    width: 100%;
+    max-width: 1150px;
+    margin: auto;
+    padding: 25px 15px 10px;
+}
+
+.fotografia {
+    width: 100%;
+    height: 72vh;
+    min-height: 300px;
+    max-height: 720px;
+    object-fit: contain;
+    opacity: 1;
+    transition: opacity 1.2s ease;
+}
+
+.fotografia.oculta {
+    opacity: 0;
+}
+
+.nombre-imagen {
+    color: #d4b574;
+    font-size: 20px;
+    margin-top: 15px;
+    min-height: 28px;
+}
+
+.musica {
+    margin: 25px 0 35px;
+}
+
+button {
+    background: transparent;
+    color: #d4b574;
+    border: 1px solid #d4b574;
+    padding: 13px 25px;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #d4b574;
+    color: #050505;
+}
+
+footer {
+    color: #8d806b;
+    font-size: 13px;
+    padding: 20px 10px 30px;
+    letter-spacing: 1px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a class="volver" href="index.html">← VOLVER A LA PORTADA</a>
+    <h1>DOMINGO DE RAMOS</h1>
+    <p class="subtitulo">Jerez de la Frontera</p>
+</header>
+
+<main class="galeria">
+
+    <img
+        id="fotografia"
+        class="fotografia"
+        src="https://i0.wp.com/www.elpertiguero.net/wp-content/uploads/2025/03/cristorey.jpg?fit=656%2C937&amp;ssl=1"
+        alt="Cristo Rey"
+    >
+
+    <p class="nombre-imagen" id="nombreImagen">
+        Cristo Rey
+    </p>
+
+</main>
+
+<div class="musica">
+    <button id="botonMusica" onclick="cambiarMusica()">
+        ♫ ESCUCHAR MÚSICA
+    </button>
+</div>
+
+<div id="reproductor"></div>
+
+<footer>
+    LA PASIÓN DE JEREZ
+</footer>
+
+<script>
+
+/* FOTOGRAFÍAS DEL DOMINGO DE RAMOS */
+
+const fotografias = [
+
+    {
+        url: "https://i0.wp.com/www.elpertiguero.net/wp-content/uploads/2025/03/cristorey.jpg?fit=656%2C937&ssl=1",
+        nombre: "Cristo Rey"
+    },
+
+    {
+        url: "https://masjerez.com/storage/noticias/July2020/SnLNISVCEbWDlGUudRxy.jpeg",
+        nombre: "Nuestra Señora de la Estrella"
+    },
+
+    {
+        url: "https://www.soyjerez.com/wp-content/uploads/2019/08/perdon.jpg",
+        nombre: "Cristo del Perdón"
+    },
+
+    {
+        url: "https://static.grupojoly.com/clip/4e2bd3e8-5429-441a-8278-75d8d0c271b5_source-aspect-ratio_1600w_0.webp",
+        nombre: "Nuestra Señora del Perpetuo Socorro"
+    },
+
+    {
+        url: "https://www.uniondehermandades.com/wp-content/uploads/2018/10/ANGUSTIAS1.jpg",
+        nombre: "Nuestra Señora de las Angustias"
+    },
+
+    {
+        url: "https://hermandaddeltransporte.com/wp-content/uploads/2022/11/img_20221106_102312_222.jpg",
+        nombre: "Nuestro Padre Jesús del Consuelo"
+    },
+
+    {
+        url: "https://hermandaddeltransporte.com/wp-content/uploads/2022/11/img-20221111-wa0004.jpg?w=761",
+        nombre: "Madre de Dios de la Misericordia"
+    },
+
+    {
+        url: "https://eldiariocofrade.org/wp-content/uploads/2026/02/pasion-jerez-1024x1536.jpg",
+        nombre: "Nuestro Señor de la Pasión"
+    },
+
+    {
+        url: "https://coronacionjerez.com/wp-content/uploads/2020/11/120342025_3307876275972957_7316068093117222366_o.jpg",
+        nombre: "Nuestro Señor de la Coronación de Espinas"
+    },
+
+    {
+        url: "https://coronacionjerez.com/wp-content/uploads/2022/07/corona-1-600x800-1.jpg",
+        nombre: "María Santísima en su Mayor Aflicción"
+    }
+
+];
+
+let indice = 0;
+
+const fotografia = document.getElementById("fotografia");
+const nombreImagen = document.getElementById("nombreImagen");
+
+/* CAMBIO AUTOMÁTICO DE FOTOGRAFÍAS */
+
+function cambiarFotografia() {
+
+    const siguiente = (indice + 1) % fotografias.length;
+    const nuevaImagen = new Image();
+
+    nuevaImagen.onload = function() {
+
+        fotografia.classList.add("oculta");
+
+        setTimeout(function() {
+
+            indice = siguiente;
+
+            fotografia.src = fotografias[indice].url;
+            fotografia.alt = fotografias[indice].nombre;
+
+            nombreImagen.textContent =
+                fotografias[indice].nombre;
+
+            fotografia.classList.remove("oculta");
+
+        }, 1200);
+
+    };
+
+    nuevaImagen.onerror = function() {
+        console.log(
+            "No se pudo cargar: " +
+            fotografias[siguiente].nombre
+        );
+    };
+
+    nuevaImagen.src = fotografias[siguiente].url;
+}
+
+/* UNA FOTOGRAFÍA NUEVA CADA SIETE SEGUNDOS */
+
+setInterval(cambiarFotografia, 7000);
+
+
+/* MÚSICA DEL DOMINGO DE RAMOS */
+
+let reproductor;
+let musicaPreparada = false;
+
+function onYouTubeIframeAPIReady() {
+
+    reproductor = new YT.Player("reproductor", {
+
+        height: "1",
+        width: "1",
+
+        videoId: "J6DyM8DUJ3Q",
+
+        playerVars: {
+            autoplay: 0,
+            controls: 0,
+            playsinline: 1,
+            rel: 0
+        },
+
+        events: {
+
+            onReady: function() {
+                musicaPreparada = true;
+            },
+
+            onStateChange: function(event) {
+
+                const boton =
+                    document.getElementById("botonMusica");
+
+                if (event.data === YT.PlayerState.PLAYING) {
+                    boton.textContent = "Ⅱ DETENER MÚSICA";
+                }
+
+                if (
+                    event.data === YT.PlayerState.ENDED ||
+                    event.data === YT.PlayerState.PAUSED
+                ) {
+                    boton.textContent = "♫ ESCUCHAR MÚSICA";
+                }
+
+            }
+
+        }
+
+    });
+
+}
+
+function cambiarMusica() {
+
+    if (!musicaPreparada || !reproductor) return;
+
+    if (
+        reproductor.getPlayerState() ===
+        YT.PlayerState.PLAYING
+    ) {
+
+        reproductor.stopVideo();
+
+        document.getElementById("botonMusica").textContent =
+            "♫ ESCUCHAR MÚSICA";
+
+    } else {
+
+        reproductor.playVideo();
+
+    }
+
+}
+
+/* CARGAR YOUTUBE UNA SOLA VEZ */
+
+const etiquetaYouTube = document.createElement("script");
+
+etiquetaYouTube.src =
+    "https://www.youtube.com/iframe_api";
+
+document.head.appendChild(etiquetaYouTube);
+
+</script>
+
+</body>
+</html>
