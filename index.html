@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -91,6 +92,32 @@ h1 {
     color: #080808;
 }
 
+/* MENÚ DE LOS DÍAS */
+
+.menu-dias {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.menu-dias a {
+    display: inline-block;
+    color: #d4b574;
+    border: 1px solid rgba(212,181,116,0.65);
+    padding: 11px 17px;
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    transition: 0.3s;
+}
+
+.menu-dias a:hover {
+    background: #d4b574;
+    color: #080808;
+}
+
 .musica {
     margin-top: 30px;
     background: rgba(0,0,0,0.55);
@@ -145,6 +172,18 @@ h1 {
         <a href="sabado-pasion.html" class="entrada">
             ENTRAR EN LA EXPOSICIÓN
         </a>
+
+        <nav class="menu-dias">
+
+            <a href="sabado-pasion.html">
+                SÁBADO DE PASIÓN
+            </a>
+
+            <a href="domingo-ramos.html">
+                DOMINGO DE RAMOS
+            </a>
+
+        </nav>
 
         <br>
 
@@ -209,6 +248,7 @@ document.head.appendChild(etiqueta);
 
 </body>
 </html>
+
 
 
 
