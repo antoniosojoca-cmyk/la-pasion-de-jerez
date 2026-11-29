@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -9,124 +10,100 @@
 
 <style>
 * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
 }
 
 body {
+    min-height: 100vh;
     background: #050505;
     color: #e8e0d1;
     font-family: Georgia, serif;
-    min-height: 100vh;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 header {
-    text-align: center;
-    padding: 35px 15px 20px;
+    width: 100%;
+    padding: 28px 15px 12px;
 }
 
-header a {
+.volver {
     color: #d4b574;
     text-decoration: none;
-    font-size: 12px;
-    letter-spacing: 2px;
-}
-
-.fecha {
-    color: #d4b574;
-    font-size: 13px;
-    letter-spacing: 5px;
-    margin-top: 30px;
-    text-transform: uppercase;
+    font-size: 15px;
+    letter-spacing: 1px;
 }
 
 h1 {
     color: #d4b574;
-    font-size: clamp(32px, 6vw, 55px);
+    font-size: clamp(25px, 5vw, 38px);
     font-weight: normal;
-    letter-spacing: 4px;
-    margin: 18px 0;
+    margin-top: 25px;
+    letter-spacing: 2px;
 }
 
-h2 {
+.subtitulo {
     color: #e8e0d1;
-    font-size: clamp(20px, 4vw, 30px);
-    font-weight: normal;
-    line-height: 1.5;
+    font-size: 17px;
+    margin-top: 12px;
 }
 
-main {
-    max-width: 1200px;
-    margin: 25px auto 0;
-    padding: 0 15px;
+.galeria {
+    width: 100%;
+    max-width: 1150px;
+    padding: 25px 15px 10px;
 }
 
 .fotografia {
     width: 100%;
-    display: block;
-    max-height: 75vh;
+    height: 72vh;
+    min-height: 300px;
+    max-height: 720px;
     object-fit: contain;
-    margin: 0 auto;
+    opacity: 1;
+    transition: opacity 1.2s ease-in-out;
 }
 
-.pie-foto {
-    text-align: center;
+.fotografia.oculta {
+    opacity: 0;
+}
+
+.nombre-imagen {
     color: #d4b574;
-    font-size: 14px;
-    letter-spacing: 2px;
-    line-height: 1.8;
-    padding: 25px 10px 20px;
+    font-size: 20px;
+    margin-top: 15px;
+    min-height: 28px;
 }
 
 .musica {
-    display: block;
-    margin: 15px auto 40px;
-    background: rgba(0,0,0,0.55);
-    border: 1px solid #d4b574;
+    margin: 25px 0 35px;
+}
+
+button {
+    background: transparent;
     color: #d4b574;
-    padding: 12px 23px;
+    border: 1px solid #d4b574;
+    padding: 13px 25px;
     font-family: Georgia, serif;
-    font-size: 13px;
-    letter-spacing: 2px;
+    font-size: 14px;
+    letter-spacing: 1px;
     cursor: pointer;
 }
 
-.musica:hover {
-    background: #d4b574;
-    color: #080808;
-}
-
-.volver {
-    display: inline-block;
-    color: #d4b574;
-    text-decoration: none;
-    border: 1px solid #d4b574;
-    padding: 12px 25px;
-    font-size: 12px;
-    letter-spacing: 2px;
-    margin-top: 10px;
-}
-
-.volver:hover {
+button:hover {
     background: #d4b574;
     color: #050505;
 }
 
 footer {
-    text-align: center;
-    color: #8d7955;
-    font-size: 11px;
-    letter-spacing: 2px;
-    padding: 30px 10px;
-}
-
-#reproductor {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    opacity: 0;
-    pointer-events: none;
+    color: #8d806b;
+    font-size: 13px;
+    padding: 20px 10px 30px;
+    letter-spacing: 1px;
 }
 </style>
 </head>
@@ -134,106 +111,148 @@ footer {
 <body>
 
 <header>
+    <a class="volver" href="index.html">← VOLVER A LA PORTADA</a>
 
-    <a href="index.html">← VOLVER A LA PORTADA</a>
+    <h1>SÁBADO DE PASIÓN</h1>
 
-    <p class="fecha">JEREZ · SÁBADO DE PASIÓN</p>
-
-    <h1>LA PASIÓN DE JEREZ</h1>
-
-    <h2>Santísimo Cristo de la Entrega</h2>
-
+    <p class="subtitulo">Jerez de la Frontera</p>
 </header>
 
-<main>
+<main class="galeria">
 
     <img
+        id="fotografia"
         class="fotografia"
-        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQON649uqnfiMqPNgwylba5PdyC5hZxhC4jrjEPdX3IZLy2d3bjpQ0Iafo3&amp;s=10"
+        src="https://encrypted-tbn0.gstatic.com/images?q=ANd9GcQON649uqnfiMqPNgwylba5PdyC5hZxhC4jrjEPdX3IZLy2d3bjpQ0Iafo3&amp;s=10"
         alt="Santísimo Cristo de la Entrega"
     >
 
-    <div class="pie-foto">
-        SANTÍSIMO CRISTO DE LA ENTREGA
-    </div>
-
-    <button class="musica" id="botonMusica" onclick="alternarMusica()">
-        ♫ ESCUCHAR MÚSICA
-    </button>
-
-    <div style="text-align:center; padding-bottom:40px;">
-        <a class="volver" href="index.html">
-            REGRESAR A LA PORTADA
-        </a>
-    </div>
+    <p class="nombre-imagen" id="nombreImagen">
+        Santísimo Cristo de la Entrega
+    </p>
 
 </main>
 
-<footer>
-    EXPOSICIÓN FOTOGRÁFICA · SEMANA SANTA DE JEREZ
-</footer>
+<div class="musica">
+    <button id="botonMusica" onclick="cambiarMusica()">
+        ♫ ESCUCHAR MÚSICA
+    </button>
+</div>
 
 <div id="reproductor"></div>
 
+<footer>
+    LA PASIÓN DE JEREZ
+</footer>
+
 <script>
+/* FOTOGRAFÍAS DEL SÁBADO DE PASIÓN */
+
+const fotografias = [
+    {
+        url: "https://encrypted-tbn0.gstatic.com/images?q=ANd9GcQON649uqnfiMqPNgwylba5PdyC5hZxhC4jrjEPdX3IZLy2d3bjpQ0Iafo3&s=10",
+        nombre: "Santísimo Cristo de la Entrega"
+    },
+    {
+        url: "https://static.grupojoly.com/clip/35b013bc-41e1-43d9-9801-bd3f573f009f_source-aspect-ratio_1600w_0.jpg",
+        nombre: "Nuestro Padre Jesús de la Humildad"
+    }
+];
+
+let indice = 0;
+
+const fotografia = document.getElementById("fotografia");
+const nombreImagen = document.getElementById("nombreImagen");
+
+/* Preparar la siguiente imagen para que el cambio sea suave */
+
+function cambiarFotografia() {
+    const siguienteIndice = (indice + 1) % fotografias.length;
+    const precarga = new Image();
+
+    precarga.onload = function() {
+        fotografia.classList.add("oculta");
+
+        setTimeout(function() {
+            indice = siguienteIndice;
+            fotografia.src = fotografias[indice].url;
+            fotografia.alt = fotografias[indice].nombre;
+            nombreImagen.textContent = fotografias[indice].nombre;
+
+            fotografia.classList.remove("oculta");
+        }, 1200);
+    };
+
+    precarga.onerror = function() {
+        console.log("No se ha podido cargar la siguiente fotografía.");
+    };
+
+    precarga.src = fotografias[siguienteIndice].url;
+}
+
+/* Cambiar cada siete segundos */
+
+setInterval(cambiarFotografia, 7000);
+
+
+/* MÚSICA: TRIANA */
+
 let reproductor;
-let reproduccionIniciada = false;
+let musicaCargando = false;
+let musicaPreparada = false;
 
 function onYouTubeIframeAPIReady() {
-
-    reproductor = new YT.Player('reproductor', {
-        height: '1',
-        width: '1',
-        videoId: '9QSTnc02yLQ',
-
+    reproductor = new YT.Player("reproductor", {
+        height: "1",
+        width: "1",
+        videoId: "9QSTnc02yLQ",
         playerVars: {
             autoplay: 0,
             controls: 0,
             playsinline: 1,
             rel: 0
         },
-
         events: {
-            onReady: function() {},
+            onReady: function() {
+                musicaPreparada = true;
+            },
             onStateChange: function(event) {
+                const boton = document.getElementById("botonMusica");
 
-                if (event.data === YT.PlayerState.ENDED) {
-                    reproduccionIniciada = false;
-                    document.getElementById('botonMusica').textContent =
-                    '♫ ESCUCHAR MÚSICA';
+                if (event.data === YT.PlayerState.PLAYING) {
+                    boton.textContent = "Ⅱ DETENER MÚSICA";
+                }
+
+                if (
+                    event.data === YT.PlayerState.ENDED ||
+                    event.data === YT.PlayerState.PAUSED
+                ) {
+                    boton.textContent = "♫ ESCUCHAR MÚSICA";
                 }
             }
         }
     });
 }
 
-function alternarMusica() {
-
-    if (!reproductor || !reproductor.playVideo) {
-        alert('La música todavía se está preparando. Espera unos segundos e inténtalo de nuevo.');
+function cambiarMusica() {
+    if (!musicaPreparada || !reproductor) {
         return;
     }
 
-    const boton = document.getElementById('botonMusica');
-
-    if (!reproduccionIniciada) {
-
-        reproductor.playVideo();
-        reproduccionIniciada = true;
-        boton.textContent = 'Ⅱ DETENER MÚSICA';
-
+    if (reproductor.getPlayerState() === YT.PlayerState.PLAYING) {
+        reproductor.stopVideo();
+        document.getElementById("botonMusica").textContent = "♫ ESCUCHAR MÚSICA";
     } else {
-
-        reproductor.pauseVideo();
-        reproduccionIniciada = false;
-        boton.textContent = '♫ ESCUCHAR MÚSICA';
-
+        reproductor.playVideo();
     }
 }
 
-const etiqueta = document.createElement('script');
-etiqueta.src = 'https://www.youtube.com/iframe_api';
-document.head.appendChild(etiqueta);
+/* Cargar el reproductor una sola vez */
+
+const etiquetaYouTube = document.createElement("script");
+etiquetaYouTube.src = "https://www.youtube.com/iframe_api";
+document.head.appendChild(etiquetaYouTube);
+
 </script>
 
 </body>
