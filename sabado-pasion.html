@@ -1,11 +1,9 @@
 
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Sábado de Pasión | La Pasión de Jerez</title>
 
 <style>
@@ -21,13 +19,9 @@ body {
     color: #e8e0d1;
     font-family: Georgia, serif;
     text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
 }
 
 header {
-    width: 100%;
     padding: 28px 15px 12px;
 }
 
@@ -47,14 +41,14 @@ h1 {
 }
 
 .subtitulo {
-    color: #e8e0d1;
-    font-size: 17px;
     margin-top: 12px;
+    font-size: 17px;
 }
 
 .galeria {
     width: 100%;
     max-width: 1150px;
+    margin: auto;
     padding: 25px 15px 10px;
 }
 
@@ -65,7 +59,7 @@ h1 {
     max-height: 720px;
     object-fit: contain;
     opacity: 1;
-    transition: opacity 1.2s ease-in-out;
+    transition: opacity 1.2s ease;
 }
 
 .fotografia.oculta {
@@ -112,25 +106,19 @@ footer {
 
 <header>
     <a class="volver" href="index.html">← VOLVER A LA PORTADA</a>
-
     <h1>SÁBADO DE PASIÓN</h1>
-
     <p class="subtitulo">Jerez de la Frontera</p>
 </header>
 
 <main class="galeria">
-
-    <img
-        id="fotografia"
-        class="fotografia"
-        src="https://encrypted-tbn0.gstatic.com/images?q=ANd9GcQON649uqnfiMqPNgwylba5PdyC5hZxhC4jrjEPdX3IZLy2d3bjpQ0Iafo3&amp;s=10"
-        alt="Santísimo Cristo de la Entrega"
-    >
+    <img id="fotografia"
+         class="fotografia"
+         src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQON649uqnfiMqPNgwylba5PdyC5hZxhC4jrjEPdX3IZLy2d3bjpQ0Iafo3&amp;s=10"
+         alt="Santísimo Cristo de la Entrega">
 
     <p class="nombre-imagen" id="nombreImagen">
         Santísimo Cristo de la Entrega
     </p>
-
 </main>
 
 <div class="musica">
@@ -141,16 +129,12 @@ footer {
 
 <div id="reproductor"></div>
 
-<footer>
-    LA PASIÓN DE JEREZ
-</footer>
+<footer>LA PASIÓN DE JEREZ</footer>
 
 <script>
-/* FOTOGRAFÍAS DEL SÁBADO DE PASIÓN */
-
 const fotografias = [
     {
-        url: "https://encrypted-tbn0.gstatic.com/images?q=ANd9GcQON649uqnfiMqPNgwylba5PdyC5hZxhC4jrjEPdX3IZLy2d3bjpQ0Iafo3&s=10",
+        url: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQON649uqnfiMqPNgwylba5PdyC5hZxhC4jrjEPdX3IZLy2d3bjpQ0Iafo3&s=10",
         nombre: "Santísimo Cristo de la Entrega"
     },
     {
@@ -164,17 +148,20 @@ let indice = 0;
 const fotografia = document.getElementById("fotografia");
 const nombreImagen = document.getElementById("nombreImagen");
 
-/* Preparar la siguiente imagen para que el cambio sea suave */
+/* Preparar la segunda fotografía */
+const precarga = new Image();
+precarga.src = fotografias[1].url;
 
+/* Alternar fotografías cada siete segundos */
 function cambiarFotografia() {
-    const siguienteIndice = (indice + 1) % fotografias.length;
-    const precarga = new Image();
+    const siguiente = (indice + 1) % fotografias.length;
+    const nuevaImagen = new Image();
 
-    precarga.onload = function() {
+    nuevaImagen.onload = function() {
         fotografia.classList.add("oculta");
 
         setTimeout(function() {
-            indice = siguienteIndice;
+            indice = siguiente;
             fotografia.src = fotografias[indice].url;
             fotografia.alt = fotografias[indice].nombre;
             nombreImagen.textContent = fotografias[indice].nombre;
@@ -183,22 +170,18 @@ function cambiarFotografia() {
         }, 1200);
     };
 
-    precarga.onerror = function() {
-        console.log("No se ha podido cargar la siguiente fotografía.");
+    nuevaImagen.onerror = function() {
+        console.log("No se pudo cargar: " + fotografias[siguiente].nombre);
     };
 
-    precarga.src = fotografias[siguienteIndice].url;
+    nuevaImagen.src = fotografias[siguiente].url;
 }
-
-/* Cambiar cada siete segundos */
 
 setInterval(cambiarFotografia, 7000);
 
 
-/* MÚSICA: TRIANA */
-
+/* MÚSICA TRIANA */
 let reproductor;
-let musicaCargando = false;
 let musicaPreparada = false;
 
 function onYouTubeIframeAPIReady() {
@@ -235,27 +218,25 @@ function onYouTubeIframeAPIReady() {
 }
 
 function cambiarMusica() {
-    if (!musicaPreparada || !reproductor) {
-        return;
-    }
+    if (!musicaPreparada || !reproductor) return;
 
     if (reproductor.getPlayerState() === YT.PlayerState.PLAYING) {
         reproductor.stopVideo();
-        document.getElementById("botonMusica").textContent = "♫ ESCUCHAR MÚSICA";
+        document.getElementById("botonMusica").textContent =
+            "♫ ESCUCHAR MÚSICA";
     } else {
         reproductor.playVideo();
     }
 }
 
-/* Cargar el reproductor una sola vez */
-
 const etiquetaYouTube = document.createElement("script");
 etiquetaYouTube.src = "https://www.youtube.com/iframe_api";
 document.head.appendChild(etiquetaYouTube);
-
 </script>
 
 </body>
 </html>
+
+
 
 
