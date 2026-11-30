@@ -23,7 +23,7 @@ body {
 }
 
 header {
-    padding: 22px 15px 8px;
+    padding: 20px 15px 8px;
 }
 
 .volver {
@@ -37,51 +37,66 @@ h1 {
     color: #d4b574;
     font-size: clamp(25px, 5vw, 38px);
     font-weight: normal;
-    margin-top: 20px;
+    margin-top: 18px;
     letter-spacing: 2px;
 }
 
 .subtitulo {
-    margin-top: 10px;
-    font-size: 17px;
+    margin-top: 8px;
+    font-size: 16px;
 }
 
-/* FOTOGRAFÍA PROTAGONISTA */
+/* NOMBRE DE CADA HERMANDAD */
+
+.nombre-imagen {
+    color: #d4b574;
+    font-size: clamp(18px, 2.5vw, 23px);
+    margin: 17px 10px 12px;
+    min-height: 28px;
+}
+
+/* FOTOGRAFÍAS */
 
 .galeria {
     width: 100%;
-    margin: auto;
-    padding: 12px 0 5px;
-    overflow: hidden;
+    padding: 5px 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 65vh;
 }
 
 .fotografia {
     display: block;
-    width: min(96vw, 1500px);
-    height: 82vh;
-    min-height: 300px;
-    max-height: 850px;
-    margin: auto;
     object-fit: contain;
-    object-position: center center;
-    transform: scale(1.08);
+    object-position: center;
     opacity: 1;
     transition: opacity 1.2s ease;
+}
+
+/* FOTOGRAFÍA VERTICAL */
+
+.fotografia.vertical {
+    height: 68vh;
+    width: auto;
+    max-width: 96vw;
+}
+
+/* FOTOGRAFÍA HORIZONTAL */
+
+.fotografia.horizontal {
+    width: 96vw;
+    max-width: 1500px;
+    height: auto;
+    max-height: 68vh;
 }
 
 .fotografia.oculta {
     opacity: 0;
 }
 
-.nombre-imagen {
-    color: #d4b574;
-    font-size: 20px;
-    margin-top: 14px;
-    min-height: 28px;
-}
-
 .musica {
-    margin: 20px 0 30px;
+    margin: 20px 0 25px;
 }
 
 button {
@@ -108,14 +123,14 @@ footer {
 }
 
 @media (max-width: 600px) {
-    .fotografia {
-        width: 100vw;
-        height: 76vh;
-        transform: scale(1.04);
+    .fotografia.vertical {
+        height: 62vh;
+        max-width: 96vw;
     }
 
-    .nombre-imagen {
-        font-size: 17px;
+    .fotografia.horizontal {
+        width: 96vw;
+        max-height: 62vh;
     }
 }
 </style>
@@ -129,18 +144,22 @@ footer {
     <p class="subtitulo">Jerez de la Frontera</p>
 </header>
 
-<main class="galeria">
-
-    <img
-        id="fotografia"
-        class="fotografia"
-        src="https://i0.wp.com/www.elpertiguero.net/wp-content/uploads/2025/03/cristorey.jpg?fit=656%2C937&amp;ssl=1"
-        alt="Cristo Rey"
-    >
+<main>
 
     <p class="nombre-imagen" id="nombreImagen">
         Cristo Rey
     </p>
+
+    <div class="galeria">
+
+        <img
+            id="fotografia"
+            class="fotografia"
+            src="https://i0.wp.com/www.elpertiguero.net/wp-content/uploads/2025/03/cristorey.jpg?fit=656%2C937&amp;ssl=1"
+            alt="Cristo Rey"
+        >
+
+    </div>
 
 </main>
 
@@ -219,6 +238,26 @@ let indice = 0;
 const fotografia = document.getElementById("fotografia");
 const nombreImagen = document.getElementById("nombreImagen");
 
+/* AJUSTAR AUTOMÁTICAMENTE SEGÚN EL FORMATO */
+
+function ajustarFormato() {
+
+    if (fotografia.naturalWidth > fotografia.naturalHeight) {
+        fotografia.classList.remove("vertical");
+        fotografia.classList.add("horizontal");
+    } else {
+        fotografia.classList.remove("horizontal");
+        fotografia.classList.add("vertical");
+    }
+
+}
+
+fotografia.addEventListener("load", ajustarFormato);
+
+if (fotografia.complete && fotografia.naturalWidth > 0) {
+    ajustarFormato();
+}
+
 /* CAMBIO AUTOMÁTICO DE FOTOGRAFÍAS */
 
 function cambiarFotografia() {
@@ -240,6 +279,8 @@ function cambiarFotografia() {
             nombreImagen.textContent =
                 fotografias[indice].nombre;
 
+            ajustarFormato();
+
             fotografia.classList.remove("oculta");
 
         }, 1200);
@@ -252,6 +293,8 @@ function cambiarFotografia() {
 
     nuevaImagen.src = fotografias[siguiente].url;
 }
+
+/* UNA IMAGEN NUEVA CADA SIETE SEGUNDOS */
 
 setInterval(cambiarFotografia, 7000);
 
@@ -296,9 +339,13 @@ function onYouTubeIframeAPIReady() {
                 ) {
                     boton.textContent = "♫ ESCUCHAR MÚSICA";
                 }
+
             }
+
         }
+
     });
+
 }
 
 function cambiarMusica() {
@@ -317,6 +364,7 @@ function cambiarMusica() {
         reproductor.playVideo();
 
     }
+
 }
 
 const etiquetaYouTube = document.createElement("script");
@@ -327,5 +375,6 @@ document.head.appendChild(etiquetaYouTube);
 
 </body>
 </html>
+
 
 
