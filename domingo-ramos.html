@@ -23,7 +23,7 @@ body {
 }
 
 header {
-    padding: 28px 15px 12px;
+    padding: 22px 15px 8px;
 }
 
 .volver {
@@ -37,28 +37,34 @@ h1 {
     color: #d4b574;
     font-size: clamp(25px, 5vw, 38px);
     font-weight: normal;
-    margin-top: 25px;
+    margin-top: 20px;
     letter-spacing: 2px;
 }
 
 .subtitulo {
-    margin-top: 12px;
+    margin-top: 10px;
     font-size: 17px;
 }
 
+/* FOTOGRAFÍA PROTAGONISTA */
+
 .galeria {
     width: 100%;
-    max-width: 1150px;
     margin: auto;
-    padding: 25px 15px 10px;
+    padding: 12px 0 5px;
+    overflow: hidden;
 }
 
 .fotografia {
-    width: 100%;
-    height: 72vh;
+    display: block;
+    width: min(96vw, 1500px);
+    height: 82vh;
     min-height: 300px;
-    max-height: 720px;
+    max-height: 850px;
+    margin: auto;
     object-fit: contain;
+    object-position: center center;
+    transform: scale(1.08);
     opacity: 1;
     transition: opacity 1.2s ease;
 }
@@ -70,12 +76,12 @@ h1 {
 .nombre-imagen {
     color: #d4b574;
     font-size: 20px;
-    margin-top: 15px;
+    margin-top: 14px;
     min-height: 28px;
 }
 
 .musica {
-    margin: 25px 0 35px;
+    margin: 20px 0 30px;
 }
 
 button {
@@ -97,8 +103,20 @@ button:hover {
 footer {
     color: #8d806b;
     font-size: 13px;
-    padding: 20px 10px 30px;
+    padding: 15px 10px 25px;
     letter-spacing: 1px;
+}
+
+@media (max-width: 600px) {
+    .fotografia {
+        width: 100vw;
+        height: 76vh;
+        transform: scale(1.04);
+    }
+
+    .nombre-imagen {
+        font-size: 17px;
+    }
 }
 </style>
 </head>
@@ -116,8 +134,7 @@ footer {
     <img
         id="fotografia"
         class="fotografia"
-        
-          src=" https://i0.wp.com/www.elpertiguero.net/wp-content/uploads/2025/03/FB_IMG_1742370041651.jpg?w=991&ssl=1"
+        src="https://i0.wp.com/www.elpertiguero.net/wp-content/uploads/2025/03/cristorey.jpg?fit=656%2C937&amp;ssl=1"
         alt="Cristo Rey"
     >
 
@@ -146,12 +163,12 @@ footer {
 const fotografias = [
 
     {
-        url: "https://i0.wp.com/www.elpertiguero.net/wp-content/uploads/2025/03/FB_IMG_1742370041651.jpg?w=991&ssl=1",
+        url: "https://i0.wp.com/www.elpertiguero.net/wp-content/uploads/2025/03/cristorey.jpg?fit=656%2C937&ssl=1",
         nombre: "Cristo Rey"
     },
 
     {
-        url: "https://www.uniondehermandades.com/wp-content/uploads/2018/11/4-6.jpg",
+        url: "https://masjerez.com/storage/noticias/July2020/SnLNISVCEbWDlGUudRxy.jpeg",
         nombre: "Nuestra Señora de la Estrella"
     },
 
@@ -161,7 +178,7 @@ const fotografias = [
     },
 
     {
-        url: "https://eldiariocofrade.org/wp-content/uploads/2026/07/PERDON_11zon-1.jpg",
+        url: "https://static.grupojoly.com/clip/4e2bd3e8-5429-441a-8278-75d8d0c271b5_source-aspect-ratio_1600w_0.webp",
         nombre: "Nuestra Señora del Perpetuo Socorro"
     },
 
@@ -230,16 +247,11 @@ function cambiarFotografia() {
     };
 
     nuevaImagen.onerror = function() {
-        console.log(
-            "No se pudo cargar: " +
-            fotografias[siguiente].nombre
-        );
+        console.log("No se pudo cargar: " + fotografias[siguiente].nombre);
     };
 
     nuevaImagen.src = fotografias[siguiente].url;
 }
-
-/* UNA FOTOGRAFÍA NUEVA CADA SIETE SEGUNDOS */
 
 setInterval(cambiarFotografia, 7000);
 
@@ -255,7 +267,6 @@ function onYouTubeIframeAPIReady() {
 
         height: "1",
         width: "1",
-
         videoId: "J6DyM8DUJ3Q",
 
         playerVars: {
@@ -273,8 +284,7 @@ function onYouTubeIframeAPIReady() {
 
             onStateChange: function(event) {
 
-                const boton =
-                    document.getElementById("botonMusica");
+                const boton = document.getElementById("botonMusica");
 
                 if (event.data === YT.PlayerState.PLAYING) {
                     boton.textContent = "Ⅱ DETENER MÚSICA";
@@ -286,23 +296,16 @@ function onYouTubeIframeAPIReady() {
                 ) {
                     boton.textContent = "♫ ESCUCHAR MÚSICA";
                 }
-
             }
-
         }
-
     });
-
 }
 
 function cambiarMusica() {
 
     if (!musicaPreparada || !reproductor) return;
 
-    if (
-        reproductor.getPlayerState() ===
-        YT.PlayerState.PLAYING
-    ) {
+    if (reproductor.getPlayerState() === YT.PlayerState.PLAYING) {
 
         reproductor.stopVideo();
 
@@ -314,19 +317,15 @@ function cambiarMusica() {
         reproductor.playVideo();
 
     }
-
 }
 
-/* CARGAR YOUTUBE UNA SOLA VEZ */
-
 const etiquetaYouTube = document.createElement("script");
-
-etiquetaYouTube.src =
-    "https://www.youtube.com/iframe_api";
-
+etiquetaYouTube.src = "https://www.youtube.com/iframe_api";
 document.head.appendChild(etiquetaYouTube);
 
 </script>
 
 </body>
 </html>
+
+
