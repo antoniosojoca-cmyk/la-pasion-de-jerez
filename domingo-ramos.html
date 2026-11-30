@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -16,63 +15,76 @@
 }
 
 body {
-    min-height: 100vh;
     background: #050505;
-    color: #e8e0d1;
+    color: #e8dfce;
     font-family: Georgia, serif;
+    min-height: 100vh;
     text-align: center;
+    overflow-x: hidden;
 }
 
 header {
-    padding: 20px 15px 8px;
-}
-
-.volver {
-    color: #d4b574;
-    text-decoration: none;
-    font-size: 15px;
-    letter-spacing: 1px;
+    padding: 25px 15px 12px;
 }
 
 h1 {
     color: #d4b574;
-    font-size: clamp(25px, 5vw, 38px);
+    font-size: clamp(25px, 4vw, 42px);
     font-weight: normal;
-    margin-top: 18px;
-    letter-spacing: 2px;
+    letter-spacing: 4px;
+    margin-bottom: 12px;
 }
 
 .subtitulo {
-    margin-top: 8px;
-    font-size: 16px;
+    color: #c8b994;
+    font-size: 15px;
+    letter-spacing: 2px;
+}
+
+.volver {
+    display: inline-block;
+    margin-top: 20px;
+    color: #d4b574;
+    text-decoration: none;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+.volver:hover {
+    color: #fff;
+}
+
+main {
+    width: 100%;
+    padding: 15px 10px 30px;
 }
 
 .nombre-imagen {
     color: #d4b574;
-    font-size: clamp(18px, 2.5vw, 23px);
-    margin: 17px 10px 12px;
-    min-height: 28px;
+    font-size: clamp(19px, 3vw, 27px);
+    font-weight: normal;
+    margin: 10px auto 22px;
+    min-height: 32px;
 }
 
-.galeria {
+.marco-fotografia {
     width: 100%;
-    padding: 5px 10px;
+    min-height: 45vh;
     display: flex;
-    justify-content: center;
     align-items: center;
-    min-height: 65vh;
+    justify-content: center;
 }
 
 .fotografia {
     display: block;
     object-fit: contain;
-    object-position: center;
     opacity: 1;
     transition: opacity 1.2s ease;
 }
 
 .fotografia.vertical {
-    height: 68vh;
+    height: 72vh;
+    max-height: 850px;
     width: auto;
     max-width: 96vw;
 }
@@ -81,25 +93,25 @@ h1 {
     width: 96vw;
     max-width: 1500px;
     height: auto;
-    max-height: 68vh;
+    max-height: 72vh;
 }
 
 .fotografia.oculta {
     opacity: 0;
 }
 
-.musica {
-    margin: 20px 0 25px;
+.controles {
+    margin: 20px auto 30px;
 }
 
 button {
     background: transparent;
+    border: 1px solid #a88b53;
     color: #d4b574;
-    border: 1px solid #d4b574;
-    padding: 13px 25px;
+    padding: 12px 23px;
     font-family: Georgia, serif;
-    font-size: 14px;
-    letter-spacing: 1px;
+    font-size: 13px;
+    letter-spacing: 2px;
     cursor: pointer;
 }
 
@@ -109,29 +121,24 @@ button:hover {
 }
 
 footer {
-    color: #8d806b;
-    font-size: 13px;
-    padding: 15px 10px 25px;
-    letter-spacing: 1px;
-}
-
-#reproductor {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    opacity: 0;
-    pointer-events: none;
+    color: #81765f;
+    font-size: 12px;
+    letter-spacing: 2px;
+    padding: 15px;
 }
 
 @media (max-width: 600px) {
     .fotografia.vertical {
-        height: 62vh;
+        height: 65vh;
         max-width: 96vw;
     }
 
     .fotografia.horizontal {
-        width: 96vw;
-        max-height: 62vh;
+        max-height: 65vh;
+    }
+
+    header {
+        padding-top: 20px;
     }
 }
 </style>
@@ -140,261 +147,198 @@ footer {
 <body>
 
 <header>
-    <a class="volver" href="index.html">← VOLVER A LA PORTADA</a>
     <h1>DOMINGO DE RAMOS</h1>
-    <p class="subtitulo">Jerez de la Frontera</p>
+    <p class="subtitulo">La Pasión de Jerez</p>
+    <a class="volver" href="index.html">← VOLVER A LA PORTADA</a>
 </header>
 
 <main>
-
-    <p class="nombre-imagen" id="nombreImagen">
+    <h2 class="nombre-imagen" id="nombreImagen">
         Cristo Rey
-    </p>
+    </h2>
 
-    <div class="galeria">
-
+    <div class="marco-fotografia">
         <img
             id="fotografia"
             class="fotografia"
             src="image_97fe7424.jpg"
             alt="Cristo Rey"
         >
-
     </div>
 
+    <div class="controles">
+        <button id="botonMusica" onclick="alternarMusica()">
+            ♫ ESCUCHAR MÚSICA
+        </button>
+    </div>
 </main>
 
-<div class="musica">
-    <button id="botonMusica" onclick="cambiarMusica()">
-        ♫ ESCUCHAR MÚSICA
-    </button>
-</div>
-
-<div id="reproductor"></div>
-
 <footer>
-    LA PASIÓN DE JEREZ
+    UNA CIUDAD · UNA FE · UNA PASIÓN
 </footer>
 
+<div id="reproductor" style="position:absolute; left:-9999px; top:-9999px;"></div>
+
 <script>
-
-/* FOTOGRAFÍAS DEL DOMINGO DE RAMOS */
-
 const fotografias = [
-
     {
-        url: "image_97fe7424.jpg",
-        nombre: "Cristo Rey"
+        nombre: "Cristo Rey",
+        url: "image_97fe7424.jpg"
     },
-
     {
-        url: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRwJ-OeH2LeChV1TQ8sjSkD-ixFi2niD84dYxqPtXb1_ESgW4ZWDPKQLcS9&s=10",
-        nombre: "Nuestra Señora de la Estrella"
+        nombre: "Nuestra Señora de la Estrella",
+        url: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRwJ-OeH2LeChV1TQ8sjSkD-ixFi2niD84dYxqPtXb1_ESgW4ZWDPKQLcS9&s=10"
     },
-
     {
-        url: "image_4228884c.jpg",
-        nombre: "Cristo del Perdón"
+        nombre: "Cristo del Perdón",
+        url: "image_4228884c.jpg"
     },
-
     {
-        url: "image_ae44608b.jpg",
-        nombre: "Nuestra Señora del Perpetuo Socorro"
+        nombre: "Nuestra Señora del Perpetuo Socorro",
+        url: "image_ae44608b.jpg"
     },
-
     {
-        url: "image_2a033d42.jpg",
-        nombre: "Nuestra Señora de las Angustias"
+        nombre: "Nuestra Señora de las Angustias",
+        url: "image_2a033d42.jpg"
     },
-
     {
-        url: "image_b11b8d10.jpg",
-        nombre: "Nuestro Padre Jesús del Consuelo"
+        nombre: "Nuestro Padre Jesús del Consuelo",
+        url: "image_b11b8d10.jpg"
     },
-
     {
-        url: "image_d84d6743.jpg",
-        nombre: "Madre de Dios de la Misericordia"
+        nombre: "Madre de Dios de la Misericordia",
+        url: "image_d84d6743.jpg"
     },
-
     {
-        url: "https://islapasion.net/wp-content/uploads/2026/02/pasionportada-1536x1024.jpg",
-        nombre: "Nuestro Señor de la Pasión"
+        nombre: "Nuestro Señor de la Pasión",
+        url: "https://islapasion.net/wp-content/uploads/2026/02/pasionportada-1536x1024.jpg"
     },
-
     {
-        url: "https://www.uniondehermandades.com/wp-content/uploads/zZQJG5JbK4tSFPuB8dhv.jpg",
-        nombre: "Nuestro Señor de la Coronación de Espinas"
+        nombre: "Nuestro Señor de la Coronación de Espinas",
+        url: "https://www.jerez.es/fileadmin/_processed_/6/c/csm_CRCORONACION_bffdd5ad3c.png"
     },
-
     {
-        url: "https://coronacionjerez.com/wp-content/uploads/2022/07/corona-1-600x800-1.jpg",
-        nombre: "María Santísima en su Mayor Aflicción"
+        nombre: "María Santísima en su Mayor Aflicción",
+        url: "https://coronacionjerez.com/wp-content/uploads/2022/07/corona-1-600x800-1.jpg"
     }
-
 ];
 
 let indice = 0;
+let cambiando = false;
 
 const fotografia = document.getElementById("fotografia");
 const nombreImagen = document.getElementById("nombreImagen");
 
-/* AJUSTAR AUTOMÁTICAMENTE EL FORMATO */
-
 function ajustarFormato() {
-
     if (fotografia.naturalWidth > fotografia.naturalHeight) {
-
         fotografia.classList.remove("vertical");
         fotografia.classList.add("horizontal");
-
     } else {
-
         fotografia.classList.remove("horizontal");
         fotografia.classList.add("vertical");
-
     }
-
 }
 
-fotografia.addEventListener("load", ajustarFormato);
-
-if (fotografia.complete && fotografia.naturalWidth > 0) {
-    ajustarFormato();
-}
-
-/* CAMBIO AUTOMÁTICO DE FOTOGRAFÍAS */
+fotografia.onload = ajustarFormato;
 
 function cambiarFotografia() {
+    if (cambiando) return;
 
-    const siguiente = (indice + 1) % fotografias.length;
-    const nuevaImagen = new Image();
+    cambiando = true;
 
-    nuevaImagen.onload = function() {
+    let intentos = 0;
+    let siguiente = (indice + 1) % fotografias.length;
 
-        fotografia.classList.add("oculta");
+    function probarSiguiente() {
+        if (intentos >= fotografias.length - 1) {
+            cambiando = false;
+            return;
+        }
 
-        setTimeout(function() {
+        const nuevaImagen = new Image();
+        const posicion = siguiente;
 
-            indice = siguiente;
+        nuevaImagen.onload = function() {
+            fotografia.classList.add("oculta");
 
-            fotografia.src = fotografias[indice].url;
-            fotografia.alt = fotografias[indice].nombre;
+            setTimeout(function() {
+                indice = posicion;
+                fotografia.src = fotografias[indice].url;
+                fotografia.alt = fotografias[indice].nombre;
+                nombreImagen.textContent = fotografias[indice].nombre;
 
-            nombreImagen.textContent =
-                fotografias[indice].nombre;
+                ajustarFormato();
+                fotografia.classList.remove("oculta");
 
-            ajustarFormato();
+                cambiando = false;
+            }, 1200);
+        };
 
-            fotografia.classList.remove("oculta");
+        nuevaImagen.onerror = function() {
+            console.log("No se pudo cargar: " + fotografias[posicion].nombre);
 
-        }, 1200);
+            intentos++;
+            siguiente = (siguiente + 1) % fotografias.length;
 
-    };
+            setTimeout(probarSiguiente, 300);
+        };
 
-    nuevaImagen.onerror = function() {
+        nuevaImagen.src = fotografias[posicion].url;
+    }
 
-        console.log(
-            "No se pudo cargar: " +
-            fotografias[siguiente].nombre
-        );
-
-    };
-
-    nuevaImagen.src = fotografias[siguiente].url;
+    probarSiguiente();
 }
-
-/* UNA FOTOGRAFÍA NUEVA CADA SIETE SEGUNDOS */
 
 setInterval(cambiarFotografia, 7000);
 
 
-/* MÚSICA DEL DOMINGO DE RAMOS */
+// MÚSICA DE FONDO
 
 let reproductor;
-let musicaPreparada = false;
+let musicaActiva = false;
 
 function onYouTubeIframeAPIReady() {
-
     reproductor = new YT.Player("reproductor", {
-
-        height: "1",
-        width: "1",
-
+        height: "0",
+        width: "0",
         videoId: "J6DyM8DUJ3Q",
-
         playerVars: {
             autoplay: 0,
             controls: 0,
-            playsinline: 1,
-            rel: 0
-        },
-
-        events: {
-
-            onReady: function() {
-                musicaPreparada = true;
-            },
-
-            onStateChange: function(event) {
-
-                const boton =
-                    document.getElementById("botonMusica");
-
-                if (event.data === YT.PlayerState.PLAYING) {
-                    boton.textContent = "Ⅱ DETENER MÚSICA";
-                }
-
-                if (
-                    event.data === YT.PlayerState.ENDED ||
-                    event.data === YT.PlayerState.PAUSED
-                ) {
-                    boton.textContent = "♫ ESCUCHAR MÚSICA";
-                }
-
-            }
-
+            loop: 1,
+            playlist: "J6DyM8DUJ3Q"
         }
-
     });
-
 }
 
-function cambiarMusica() {
+function alternarMusica() {
+    const boton = document.getElementById("botonMusica");
 
-    if (!musicaPreparada || !reproductor) return;
-
-    if (
-        reproductor.getPlayerState() ===
-        YT.PlayerState.PLAYING
-    ) {
-
-        reproductor.stopVideo();
-
-        document.getElementById("botonMusica").textContent =
-            "♫ ESCUCHAR MÚSICA";
-
-    } else {
-
-        reproductor.playVideo();
-
+    if (!reproductor || !reproductor.playVideo) {
+        return;
     }
 
+    if (!musicaActiva) {
+        reproductor.playVideo();
+        boton.textContent = "Ⅱ DETENER MÚSICA";
+        musicaActiva = true;
+    } else {
+        reproductor.stopVideo();
+        boton.textContent = "♫ ESCUCHAR MÚSICA";
+        musicaActiva = false;
+    }
 }
 
-/* CARGAR YOUTUBE */
-
-const etiquetaYouTube = document.createElement("script");
-
-etiquetaYouTube.src =
-    "https://www.youtube.com/iframe_api";
-
-document.head.appendChild(etiquetaYouTube);
+const etiqueta = document.createElement("script");
+etiqueta.src = "https://www.youtube.com/iframe_api";
+document.head.appendChild(etiqueta);
 
 </script>
 
 </body>
 </html>
+
+
 
 
 
