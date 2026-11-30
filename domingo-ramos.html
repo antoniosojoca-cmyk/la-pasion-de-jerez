@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -46,16 +47,12 @@ h1 {
     font-size: 16px;
 }
 
-/* NOMBRE DE CADA HERMANDAD */
-
 .nombre-imagen {
     color: #d4b574;
     font-size: clamp(18px, 2.5vw, 23px);
     margin: 17px 10px 12px;
     min-height: 28px;
 }
-
-/* FOTOGRAFÍAS */
 
 .galeria {
     width: 100%;
@@ -74,15 +71,11 @@ h1 {
     transition: opacity 1.2s ease;
 }
 
-/* FOTOGRAFÍA VERTICAL */
-
 .fotografia.vertical {
     height: 68vh;
     width: auto;
     max-width: 96vw;
 }
-
-/* FOTOGRAFÍA HORIZONTAL */
 
 .fotografia.horizontal {
     width: 96vw;
@@ -120,6 +113,14 @@ footer {
     font-size: 13px;
     padding: 15px 10px 25px;
     letter-spacing: 1px;
+}
+
+#reproductor {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
 }
 
 @media (max-width: 600px) {
@@ -202,8 +203,7 @@ const fotografias = [
     },
 
     {
-        url: "/image_2a033d42.jpg
-",
+        url: "image_2a033d42.jpg",
         nombre: "Nuestra Señora de las Angustias"
     },
 
@@ -239,16 +239,20 @@ let indice = 0;
 const fotografia = document.getElementById("fotografia");
 const nombreImagen = document.getElementById("nombreImagen");
 
-/* AJUSTAR AUTOMÁTICAMENTE SEGÚN EL FORMATO */
+/* AJUSTAR AUTOMÁTICAMENTE EL FORMATO */
 
 function ajustarFormato() {
 
     if (fotografia.naturalWidth > fotografia.naturalHeight) {
+
         fotografia.classList.remove("vertical");
         fotografia.classList.add("horizontal");
+
     } else {
+
         fotografia.classList.remove("horizontal");
         fotografia.classList.add("vertical");
+
     }
 
 }
@@ -289,13 +293,18 @@ function cambiarFotografia() {
     };
 
     nuevaImagen.onerror = function() {
-        console.log("No se pudo cargar: " + fotografias[siguiente].nombre);
+
+        console.log(
+            "No se pudo cargar: " +
+            fotografias[siguiente].nombre
+        );
+
     };
 
     nuevaImagen.src = fotografias[siguiente].url;
 }
 
-/* UNA IMAGEN NUEVA CADA SIETE SEGUNDOS */
+/* UNA FOTOGRAFÍA NUEVA CADA SIETE SEGUNDOS */
 
 setInterval(cambiarFotografia, 7000);
 
@@ -311,6 +320,7 @@ function onYouTubeIframeAPIReady() {
 
         height: "1",
         width: "1",
+
         videoId: "J6DyM8DUJ3Q",
 
         playerVars: {
@@ -328,7 +338,8 @@ function onYouTubeIframeAPIReady() {
 
             onStateChange: function(event) {
 
-                const boton = document.getElementById("botonMusica");
+                const boton =
+                    document.getElementById("botonMusica");
 
                 if (event.data === YT.PlayerState.PLAYING) {
                     boton.textContent = "Ⅱ DETENER MÚSICA";
@@ -353,7 +364,10 @@ function cambiarMusica() {
 
     if (!musicaPreparada || !reproductor) return;
 
-    if (reproductor.getPlayerState() === YT.PlayerState.PLAYING) {
+    if (
+        reproductor.getPlayerState() ===
+        YT.PlayerState.PLAYING
+    ) {
 
         reproductor.stopVideo();
 
@@ -368,8 +382,13 @@ function cambiarMusica() {
 
 }
 
+/* CARGAR YOUTUBE */
+
 const etiquetaYouTube = document.createElement("script");
-etiquetaYouTube.src = "https://www.youtube.com/iframe_api";
+
+etiquetaYouTube.src =
+    "https://www.youtube.com/iframe_api";
+
 document.head.appendChild(etiquetaYouTube);
 
 </script>
