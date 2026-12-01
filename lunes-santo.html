@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -63,28 +64,34 @@ main {
     color: #d4b574;
     font-size: clamp(19px, 3vw, 27px);
     font-weight: normal;
-    margin: 10px auto 22px;
+    margin: 10px auto 15px;
     min-height: 32px;
+    padding: 0 8px;
 }
 
 .marco-fotografia {
     width: 100%;
-    min-height: 45vh;
+    min-height: 55vh;
     display: flex;
     align-items: center;
     justify-content: center;
+    background: #050505;
+    overflow: hidden;
 }
 
 .fotografia {
     display: block;
     object-fit: contain;
+    object-position: center;
     opacity: 1;
     transition: opacity 1.2s ease;
+    filter: drop-shadow(0 8px 25px rgba(0,0,0,.7));
+    background: transparent;
 }
 
 .fotografia.vertical {
-    height: 72vh;
-    max-height: 850px;
+    height: 75vh;
+    max-height: 900px;
     width: auto;
     max-width: 96vw;
 }
@@ -93,7 +100,7 @@ main {
     width: 96vw;
     max-width: 1500px;
     height: auto;
-    max-height: 72vh;
+    max-height: 75vh;
 }
 
 .fotografia.oculta {
@@ -129,7 +136,7 @@ footer {
 
 @media (max-width: 600px) {
     .fotografia.vertical {
-        height: 65vh;
+        height: 68vh;
         max-width: 96vw;
     }
 
@@ -139,6 +146,10 @@ footer {
 
     header {
         padding-top: 20px;
+    }
+
+    .marco-fotografia {
+        min-height: 48vh;
     }
 }
 </style>
@@ -183,7 +194,7 @@ style="position:absolute; left:-9999px; top:-9999px;"></div>
 
 <script>
 
-// FOTOGRAFÍAS DEL LUNES SANTO
+// LAS 14 FOTOGRAFÍAS DEL LUNES SANTO
 
 const fotografias = [
 
@@ -237,13 +248,10 @@ const fotografias = [
         url: "https://www.uniondehermandades.com/wp-content/uploads/2018/11/1-14.jpg"
     },
 
-  
     {
-    nombre: "Nuestra Señora de la Candelaria",
-    url: "https://www.jerez.es/fileadmin/_processed_/c/3/csm_titular2_e9551a2668.jpg"
-},
- 
-    
+        nombre: "Nuestra Señora de la Candelaria",
+        url: "https://www.jerez.es/fileadmin/_processed_/c/3/csm_titular2_e9551a2668.jpg"
+    },
 
     {
         nombre: "Santísimo Cristo de la Viga",
@@ -253,12 +261,18 @@ const fotografias = [
     {
         nombre: "Nuestra Señora del Socorro",
         url: "https://www.jerez.es/fileadmin/_processed_/7/9/csm_vigapalio_832cc7822f.jpg"
+    },
+
+    {
+        nombre: "Nuestro Señor de la Santa Cena",
+        url: "https://www.uniondehermandades.com/wp-content/uploads/2018/11/4-13.jpg"
     }
 
 ];
 
 let indice = 0;
 let cambiando = false;
+let temporizador;
 
 const fotografia = document.getElementById("fotografia");
 const nombreImagen = document.getElementById("nombreImagen");
@@ -268,27 +282,23 @@ const nombreImagen = document.getElementById("nombreImagen");
 
 function ajustarFormato() {
 
+    fotografia.classList.remove("vertical", "horizontal");
+
     if (fotografia.naturalWidth > fotografia.naturalHeight) {
-
-        fotografia.classList.remove("vertical");
         fotografia.classList.add("horizontal");
-
     } else {
-
-        fotografia.classList.remove("horizontal");
         fotografia.classList.add("vertical");
-
     }
-
 }
 
 
-// CARGAR UNA FOTOGRAFÍA
+// CARGAR UNA FOTOGRAFÍA Y SALTAR LAS QUE NO FUNCIONEN
 
 function cargarFotografia(posicion, esPrimera = false, intentos = 0) {
 
     if (intentos >= fotografias.length) {
         cambiando = false;
+        nombreImagen.textContent = "No se han podido cargar las fotografías";
         return;
     }
 
@@ -304,12 +314,15 @@ function cargarFotografia(posicion, esPrimera = false, intentos = 0) {
 
             indice = posicion;
 
+            fotografia.onload = ajustarFormato;
             fotografia.src = fotografias[indice].url;
             fotografia.alt = fotografias[indice].nombre;
 
             nombreImagen.textContent = fotografias[indice].nombre;
 
-            ajustarFormato();
+            if (fotografia.complete && fotografia.naturalWidth > 0) {
+                ajustarFormato();
+            }
 
             fotografia.classList.remove("oculta");
 
@@ -330,7 +343,6 @@ function cargarFotografia(posicion, esPrimera = false, intentos = 0) {
     };
 
     nuevaImagen.src = fotografias[posicion].url;
-
 }
 
 
@@ -353,15 +365,18 @@ function cambiarFotografia() {
 
 }
 
-setInterval(cambiarFotografia, 7000);
+temporizador = setInterval(cambiarFotografia, 7000);
 
 
 // MÚSICA DE FONDO
 
 let reproductor;
 let musicaActiva = false;
+let apiPreparada = false;
 
 function onYouTubeIframeAPIReady() {
+
+    apiPreparada = true;
 
     reproductor = new YT.Player("reproductor", {
 
@@ -375,7 +390,6 @@ function onYouTubeIframeAPIReady() {
             controls: 0,
             loop: 1,
             playlist: "9RiaI0iFimw"
-              
         }
 
     });
@@ -388,6 +402,7 @@ function alternarMusica() {
     const boton = document.getElementById("botonMusica");
 
     if (!reproductor || !reproductor.playVideo) {
+        boton.textContent = "♫ CARGANDO MÚSICA...";
         return;
     }
 
