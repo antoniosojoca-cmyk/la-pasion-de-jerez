@@ -5,7 +5,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Lunes Santo | La Pasión de Jerez</title>
 
 <style>
@@ -16,7 +15,7 @@
 }
 
 body {
-    background: #050505;
+    background: #000;
     color: #e8dfce;
     font-family: Georgia, serif;
     min-height: 100vh;
@@ -51,10 +50,6 @@ h1 {
     letter-spacing: 2px;
 }
 
-.volver:hover {
-    color: #fff;
-}
-
 main {
     width: 100%;
     padding: 15px 10px 30px;
@@ -66,7 +61,6 @@ main {
     font-weight: normal;
     margin: 10px auto 15px;
     min-height: 32px;
-    padding: 0 8px;
 }
 
 .marco-fotografia {
@@ -75,9 +69,11 @@ main {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #050505;
+    background: #000;
     overflow: hidden;
 }
+
+/* PRUEBA DE INTEGRACIÓN CON EL FONDO NEGRO */
 
 .fotografia {
     display: block;
@@ -85,8 +81,8 @@ main {
     object-position: center;
     opacity: 1;
     transition: opacity 1.2s ease;
-    filter: drop-shadow(0 8px 25px rgba(0,0,0,.7));
-    background: transparent;
+    background: #000;
+    mix-blend-mode: multiply;
 }
 
 .fotografia.vertical {
@@ -122,11 +118,6 @@ button {
     cursor: pointer;
 }
 
-button:hover {
-    background: #d4b574;
-    color: #050505;
-}
-
 footer {
     color: #81765f;
     font-size: 12px;
@@ -143,14 +134,6 @@ footer {
     .fotografia.horizontal {
         max-height: 65vh;
     }
-
-    header {
-        padding-top: 20px;
-    }
-
-    .marco-fotografia {
-        min-height: 48vh;
-    }
 }
 </style>
 </head>
@@ -164,17 +147,10 @@ footer {
 </header>
 
 <main>
-
-    <h2 class="nombre-imagen" id="nombreImagen">
-        Cristo de la Sed
-    </h2>
+    <h2 class="nombre-imagen" id="nombreImagen">Cristo de la Sed</h2>
 
     <div class="marco-fotografia">
-        <img
-            id="fotografia"
-            class="fotografia"
-            alt="Cristo de la Sed"
-        >
+        <img id="fotografia" class="fotografia" alt="">
     </div>
 
     <div class="controles">
@@ -182,106 +158,77 @@ footer {
             ♫ ESCUCHAR MÚSICA
         </button>
     </div>
-
 </main>
 
 <footer>
     UNA CIUDAD · UNA FE · UNA PASIÓN
 </footer>
 
-<div id="reproductor"
-style="position:absolute; left:-9999px; top:-9999px;"></div>
+<div id="reproductor" style="position:absolute;left:-9999px;top:-9999px;"></div>
 
 <script>
-
-// LAS 14 FOTOGRAFÍAS DEL LUNES SANTO
-
 const fotografias = [
-
     {
         nombre: "Cristo de la Sed",
         url: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCSNXTyDIjXM-JvBxPOZMjSczqqc6oZo6PZHTcUZdbFw&s=10"
     },
-
     {
         nombre: "Virgen del Amparo",
         url: "https://www.jerez.es/fileadmin/_processed_/1/4/csm_amparo_d5beb2588e.jpg"
     },
-
     {
         nombre: "Padre Jesús de la Salud",
         url: "https://static.grupojoly.com/clip/14503ebb-3eb7-479b-8879-6a7bd52b099e_16-9-aspect-ratio_1200w_0.webp"
     },
-
     {
         nombre: "Virgen de las Aguas",
         url: "https://telejerez.es/wp-content/uploads/2024/03/captura-de-pantalla-2024-03-21-155739.png"
     },
-
     {
         nombre: "Madre de Dios",
         url: "https://i0.wp.com/www.elpertiguero.net/wp-content/uploads/2019/03/IMG_20190310_234954.jpg?resize=640%2C427&ssl=1"
     },
-
     {
         nombre: "Señor Jesús de la Paz de Fátima",
         url: "https://www.jerez.es/fileadmin/_processed_/e/a/csm_mini_1_la_paz_9a0e482115.jpg"
     },
-
     {
         nombre: "María Santísima del Refugio",
         url: "https://www.uniondehermandades.com/wp-content/uploads/2018/11/4-11.jpg"
     },
-
     {
         nombre: "Nuestro Señor de la Santa Cena",
         url: "https://www.uniondehermandades.com/wp-content/uploads/2018/11/4-13.jpg"
     },
-
     {
         nombre: "Santa María de la Paz y Concordia",
         url: "https://static.grupojoly.com/clip/c7231d6b-555e-4ba7-a797-bcc6d71d532e_16-9-aspect-ratio_1200w_1031463.webp"
     },
-
     {
         nombre: "Nuestro Padre Jesús de la Misericordia",
         url: "https://www.uniondehermandades.com/wp-content/uploads/2018/11/1-14.jpg"
     },
-
     {
         nombre: "Nuestra Señora de la Candelaria",
         url: "https://www.jerez.es/fileadmin/_processed_/c/3/csm_titular2_e9551a2668.jpg"
     },
-
     {
         nombre: "Santísimo Cristo de la Viga",
         url: "https://www.jerez.es/fileadmin/_processed_/e/3/csm_vigamisterio_444306f941.jpg"
     },
-
     {
         nombre: "Nuestra Señora del Socorro",
         url: "https://www.jerez.es/fileadmin/_processed_/7/9/csm_vigapalio_832cc7822f.jpg"
-    },
-
-    {
-        nombre: "Nuestro Señor de la Santa Cena",
-        url: "https://www.uniondehermandades.com/wp-content/uploads/2018/11/4-13.jpg"
     }
-
 ];
 
 let indice = 0;
 let cambiando = false;
-let temporizador;
 
 const fotografia = document.getElementById("fotografia");
 const nombreImagen = document.getElementById("nombreImagen");
 
-
-// ADAPTAR LA FOTOGRAFÍA A SU FORMATO ORIGINAL
-
 function ajustarFormato() {
-
     fotografia.classList.remove("vertical", "horizontal");
 
     if (fotografia.naturalWidth > fotografia.naturalHeight) {
@@ -291,114 +238,70 @@ function ajustarFormato() {
     }
 }
 
-
-// CARGAR UNA FOTOGRAFÍA Y SALTAR LAS QUE NO FUNCIONEN
-
-function cargarFotografia(posicion, esPrimera = false, intentos = 0) {
-
+function cargarFotografia(posicion, primera = false, intentos = 0) {
     if (intentos >= fotografias.length) {
         cambiando = false;
-        nombreImagen.textContent = "No se han podido cargar las fotografías";
         return;
     }
 
-    const nuevaImagen = new Image();
+    const nueva = new Image();
 
-    nuevaImagen.onload = function() {
-
-        if (!esPrimera) {
-            fotografia.classList.add("oculta");
-        }
+    nueva.onload = function() {
+        if (!primera) fotografia.classList.add("oculta");
 
         setTimeout(function() {
-
             indice = posicion;
-
             fotografia.onload = ajustarFormato;
             fotografia.src = fotografias[indice].url;
             fotografia.alt = fotografias[indice].nombre;
-
             nombreImagen.textContent = fotografias[indice].nombre;
 
-            if (fotografia.complete && fotografia.naturalWidth > 0) {
-                ajustarFormato();
-            }
+            if (fotografia.complete) ajustarFormato();
 
             fotografia.classList.remove("oculta");
-
             cambiando = false;
-
-        }, esPrimera ? 0 : 1200);
-
+        }, primera ? 0 : 1200);
     };
 
-    nuevaImagen.onerror = function() {
-
-        console.log("No se pudo cargar: " + fotografias[posicion].nombre);
-
-        let siguiente = (posicion + 1) % fotografias.length;
-
-        cargarFotografia(siguiente, esPrimera, intentos + 1);
-
+    nueva.onerror = function() {
+        cargarFotografia(
+            (posicion + 1) % fotografias.length,
+            primera,
+            intentos + 1
+        );
     };
 
-    nuevaImagen.src = fotografias[posicion].url;
+    nueva.src = fotografias[posicion].url;
 }
-
-
-// PRIMERA FOTOGRAFÍA
 
 cargarFotografia(0, true);
 
-
-// CAMBIO AUTOMÁTICO CADA SIETE SEGUNDOS
-
-function cambiarFotografia() {
-
+setInterval(function() {
     if (cambiando) return;
-
     cambiando = true;
+    cargarFotografia((indice + 1) % fotografias.length);
+}, 7000);
 
-    const siguiente = (indice + 1) % fotografias.length;
-
-    cargarFotografia(siguiente);
-
-}
-
-temporizador = setInterval(cambiarFotografia, 7000);
-
-
-// MÚSICA DE FONDO
+/* MÚSICA */
 
 let reproductor;
 let musicaActiva = false;
-let apiPreparada = false;
 
 function onYouTubeIframeAPIReady() {
-
-    apiPreparada = true;
-
     reproductor = new YT.Player("reproductor", {
-
         height: "1",
         width: "1",
-
         videoId: "9RiaI0iFimw",
-
         playerVars: {
             autoplay: 0,
             controls: 0,
             loop: 1,
             playlist: "9RiaI0iFimw"
         }
-
     });
-
 }
 
-
 function alternarMusica() {
-
     const boton = document.getElementById("botonMusica");
 
     if (!reproductor || !reproductor.playVideo) {
@@ -407,34 +310,19 @@ function alternarMusica() {
     }
 
     if (!musicaActiva) {
-
         reproductor.playVideo();
-
-        boton.textContent = "Ⅱ DETENER MÚSICA";
-
         musicaActiva = true;
-
+        boton.textContent = "Ⅱ DETENER MÚSICA";
     } else {
-
         reproductor.stopVideo();
-
-        boton.textContent = "♫ ESCUCHAR MÚSICA";
-
         musicaActiva = false;
-
+        boton.textContent = "♫ ESCUCHAR MÚSICA";
     }
-
 }
 
-
-// CARGAR YOUTUBE
-
 const etiqueta = document.createElement("script");
-
 etiqueta.src = "https://www.youtube.com/iframe_api";
-
 document.head.appendChild(etiqueta);
-
 </script>
 
 </body>
