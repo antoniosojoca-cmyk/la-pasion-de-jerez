@@ -75,14 +75,17 @@ main {
 
 /* PRUEBA DE INTEGRACIÓN CON EL FONDO NEGRO */
 
-.fotografia {
+
+    .fotografia {
     display: block;
     object-fit: contain;
     object-position: center;
     opacity: 1;
     transition: opacity 1.2s ease;
-    background: #000;
-    mix-blend-mode: multiply;
+    background: transparent;
+    mix-blend-mode: normal;
+    filter: none;
+
 }
 
 .fotografia.vertical {
