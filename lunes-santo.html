@@ -73,11 +73,7 @@ main {
     overflow: hidden;
 }
 
-/* PRUEBA DE INTEGRACIÓN CON EL FONDO NEGRO */
-
-
-
-    .fotografia {
+.fotografia {
     display: block;
     object-fit: contain;
     object-position: center;
@@ -85,7 +81,6 @@ main {
     transition: opacity 1.2s ease;
     background: transparent;
     filter: brightness(1.08) contrast(1.12) saturate(1.08);
-}
 }
 
 .fotografia.vertical {
@@ -185,7 +180,7 @@ const fotografias = [
     },
     {
         nombre: "Virgen de las Aguas",
-        url: " image_cd006265.jpg"
+        url: "image_cd006265.jpg"
     },
     {
         nombre: "Madre de Dios",
@@ -193,8 +188,7 @@ const fotografias = [
     },
     {
         nombre: "Señor Jesús de la Paz de Fátima",
-        url: "image_ad43792b.jpg
-"
+        url: "image_ad43792b.jpg"
     },
     {
         nombre: "María Santísima del Refugio",
@@ -202,8 +196,7 @@ const fotografias = [
     },
     {
         nombre: "Nuestro Señor de la Santa Cena",
-        url: "image_d28560fb.jpg
-"
+        url: "image_d28560fb.jpg"
     },
     {
         nombre: "Santa María de la Paz y Concordia",
@@ -215,8 +208,7 @@ const fotografias = [
     },
     {
         nombre: "Nuestra Señora de la Candelaria",
-        url: "image_67e9bbe7.jpg
-"
+        url: "image_67e9bbe7.jpg"
     },
     {
         nombre: "Santísimo Cristo de la Viga",
@@ -234,18 +226,10 @@ let cambiando = false;
 const fotografia = document.getElementById("fotografia");
 const nombreImagen = document.getElementById("nombreImagen");
 
-function ajustarFormato() {
-    fotografia.classList.remove("vertical", "horizontal");
-
-    if (fotografia.naturalWidth > fotografia.naturalHeight) {
-        fotografia.classList.add("horizontal");
-    } else {
-        fotografia.classList.add("vertical");
-    }
-}
-
 function cargarFotografia(posicion, primera = false, intentos = 0) {
+
     if (intentos >= fotografias.length) {
+        nombreImagen.textContent = "No se han podido cargar las fotografías";
         cambiando = false;
         return;
     }
@@ -253,23 +237,37 @@ function cargarFotografia(posicion, primera = false, intentos = 0) {
     const nueva = new Image();
 
     nueva.onload = function() {
-        if (!primera) fotografia.classList.add("oculta");
+
+        if (!primera) {
+            fotografia.classList.add("oculta");
+        }
 
         setTimeout(function() {
+
             indice = posicion;
-            fotografia.onload = ajustarFormato;
-            fotografia.src = fotografias[indice].url;
+
+            fotografia.src = nueva.src;
             fotografia.alt = fotografias[indice].nombre;
+
+            if (nueva.naturalWidth > nueva.naturalHeight) {
+                fotografia.classList.remove("vertical");
+                fotografia.classList.add("horizontal");
+            } else {
+                fotografia.classList.remove("horizontal");
+                fotografia.classList.add("vertical");
+            }
+
             nombreImagen.textContent = fotografias[indice].nombre;
-
-            if (fotografia.complete) ajustarFormato();
-
             fotografia.classList.remove("oculta");
+
             cambiando = false;
+
         }, primera ? 0 : 1200);
     };
 
     nueva.onerror = function() {
+        console.warn("No se pudo cargar: " + fotografias[posicion].url);
+
         cargarFotografia(
             (posicion + 1) % fotografias.length,
             primera,
@@ -284,9 +282,15 @@ cargarFotografia(0, true);
 
 setInterval(function() {
     if (cambiando) return;
+
     cambiando = true;
-    cargarFotografia((indice + 1) % fotografias.length);
+
+    cargarFotografia(
+        (indice + 1) % fotografias.length
+    );
+
 }, 7000);
+
 
 /* MÚSICA */
 
@@ -294,10 +298,12 @@ let reproductor;
 let musicaActiva = false;
 
 function onYouTubeIframeAPIReady() {
+
     reproductor = new YT.Player("reproductor", {
         height: "1",
         width: "1",
         videoId: "9RiaI0iFimw",
+
         playerVars: {
             autoplay: 0,
             controls: 0,
@@ -308,6 +314,7 @@ function onYouTubeIframeAPIReady() {
 }
 
 function alternarMusica() {
+
     const boton = document.getElementById("botonMusica");
 
     if (!reproductor || !reproductor.playVideo) {
@@ -316,10 +323,13 @@ function alternarMusica() {
     }
 
     if (!musicaActiva) {
+
         reproductor.playVideo();
         musicaActiva = true;
         boton.textContent = "Ⅱ DETENER MÚSICA";
+
     } else {
+
         reproductor.stopVideo();
         musicaActiva = false;
         boton.textContent = "♫ ESCUCHAR MÚSICA";
@@ -329,7 +339,9 @@ function alternarMusica() {
 const etiqueta = document.createElement("script");
 etiqueta.src = "https://www.youtube.com/iframe_api";
 document.head.appendChild(etiqueta);
+
 </script>
 
 </body>
 </html>
+
