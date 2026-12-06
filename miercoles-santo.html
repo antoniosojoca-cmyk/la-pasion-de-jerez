@@ -1,0 +1,351 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Miércoles Santo | La Pasión de Jerez</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #000;
+    color: #e8dfce;
+    font-family: Georgia, serif;
+    min-height: 100vh;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+header {
+    padding: 25px 15px 12px;
+}
+
+h1 {
+    color: #d4b574;
+    font-size: clamp(26px, 4vw, 42px);
+    font-weight: normal;
+    letter-spacing: 4px;
+    margin-bottom: 12px;
+}
+
+.subtitulo {
+    color: #c8b994;
+    font-size: 15px;
+    letter-spacing: 2px;
+}
+
+.volver {
+    display: inline-block;
+    margin-top: 20px;
+    color: #d4b574;
+    text-decoration: none;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+main {
+    width: 100%;
+    padding: 15px 10px 30px;
+}
+
+.nombre-imagen {
+    color: #d4b574;
+    font-size: clamp(19px, 3vw, 27px);
+    font-weight: normal;
+    margin: 10px auto 15px;
+    min-height: 32px;
+}
+
+.marco-fotografia {
+    width: 100%;
+    min-height: 55vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #000;
+    overflow: hidden;
+}
+
+.fotografia {
+    display: block;
+    object-fit: contain;
+    object-position: center;
+    opacity: 1;
+    transition: opacity 1.2s ease;
+    background: transparent;
+    filter: brightness(1.08) contrast(1.12) saturate(1.08);
+}
+
+.fotografia.vertical {
+    height: 75vh;
+    max-height: 900px;
+    width: auto;
+    max-width: 96vw;
+}
+
+.fotografia.horizontal {
+    width: 96vw;
+    max-width: 1500px;
+    height: auto;
+    max-height: 75vh;
+}
+
+.fotografia.oculta {
+    opacity: 0;
+}
+
+.controles {
+    margin: 22px auto 30px;
+}
+
+button {
+    background: transparent;
+    border: 1px solid #a88b53;
+    color: #d4b574;
+    padding: 12px 23px;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    cursor: pointer;
+}
+
+footer {
+    color: #81765f;
+    font-size: 12px;
+    letter-spacing: 2px;
+    padding: 15px;
+}
+
+@media (max-width: 600px) {
+    .fotografia.vertical {
+        height: 68vh;
+        max-width: 96vw;
+    }
+
+    .fotografia.horizontal {
+        max-height: 65vh;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>MIÉRCOLES SANTO</h1>
+    <p class="subtitulo">La Pasión de Jerez</p>
+    <a class="volver" href="index.html">← VOLVER A LA PORTADA</a>
+</header>
+
+<main>
+
+    <h2 class="nombre-imagen" id="nombreImagen">
+        Nuestro Padre Jesús del Prendimiento
+    </h2>
+
+    <div class="marco-fotografia">
+        <img id="fotografia" class="fotografia" alt="">
+    </div>
+
+    <div class="controles">
+        <button id="botonMusica" onclick="alternarMusica()">
+            ♫ ESCUCHAR MÚSICA
+        </button>
+    </div>
+
+</main>
+
+<footer>
+    UNA CIUDAD · UNA FE · UNA PASIÓN
+</footer>
+
+<div id="reproductor" style="position:absolute;left:-9999px;top:-9999px;"></div>
+
+<script>
+
+const fotografias = [
+
+    {
+        nombre: "Nuestro Padre Jesús del Prendimiento",
+        url: "https://www.uniondehermandades.com/wp-content/uploads/2018/12/1-2.jpg"
+    },
+
+    {
+        nombre: "María Santísima del Desamparo",
+        url: "https://www.uniondehermandades.com/wp-content/uploads/2018/12/5-2.jpg"
+    },
+
+    {
+        nombre: "Nuestro Señor de la Sagrada Flagelación",
+        url: "https://www.uniondehermandades.com/wp-content/uploads/2018/12/1-1.jpg"
+    },
+
+    {
+        nombre: "Nuestra Señora de la Amargura",
+        url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/VIRGEN_DE_LA_AMARGURA.jpg/250px-VIRGEN_DE_LA_AMARGURA.jpg?utm_source=es.wikipedia.org&utm_campaign=parser"
+    },
+
+    {
+        nombre: "Nuestro Padre Jesús en sus Tres Caídas",
+        url: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9yY6NpJVqIU3NCX1S5dL_yvoGFVlzGJW2YTnvFrcXsQ&s=10"
+    },
+
+    {
+        nombre: "María Santísima de los Dolores",
+        url: "https://www.uniondehermandades.com/wp-content/uploads/2018/12/3.jpg"
+    },
+
+    {
+        nombre: "Nuestro Padre Jesús Soberano Poder",
+        url: "https://www.uniondehermandades.com/wp-content/uploads/2018/11/1-24.jpg"
+    },
+
+    {
+        nombre: "María Santísima de las Mercedes",
+        url: "https://www.uniondehermandades.com/wp-content/uploads/2018/11/2-22.jpg"
+    },
+
+    {
+        nombre: "Nuestro Señor del Amparo",
+        url: "https://www.uniondehermandades.com/wp-content/uploads/2018/11/3-24.jpg"
+    },
+
+    {
+        nombre: "María Santísima del Consuelo",
+        url: "https://www.uniondehermandades.com/wp-content/uploads/2018/11/4-23.jpg"
+    }
+
+];
+
+let indice = 0;
+let cambiando = false;
+
+const fotografia = document.getElementById("fotografia");
+const nombreImagen = document.getElementById("nombreImagen");
+
+function cargarFotografia(posicion, primera = false, intentos = 0) {
+
+    if (intentos >= fotografias.length) {
+        nombreImagen.textContent = "No se han podido cargar las fotografías";
+        cambiando = false;
+        return;
+    }
+
+    const nueva = new Image();
+
+    nueva.onload = function() {
+
+        if (!primera) {
+            fotografia.classList.add("oculta");
+        }
+
+        setTimeout(function() {
+
+            indice = posicion;
+
+            fotografia.src = nueva.src;
+            fotografia.alt = fotografias[indice].nombre;
+
+            if (nueva.naturalWidth > nueva.naturalHeight) {
+                fotografia.classList.remove("vertical");
+                fotografia.classList.add("horizontal");
+            } else {
+                fotografia.classList.remove("horizontal");
+                fotografia.classList.add("vertical");
+            }
+
+            nombreImagen.textContent = fotografias[indice].nombre;
+            fotografia.classList.remove("oculta");
+
+            cambiando = false;
+
+        }, primera ? 0 : 1200);
+    };
+
+    nueva.onerror = function() {
+
+        console.warn("No se pudo cargar: " + fotografias[posicion].url);
+
+        cargarFotografia(
+            (posicion + 1) % fotografias.length,
+            primera,
+            intentos + 1
+        );
+    };
+
+    nueva.src = fotografias[posicion].url;
+}
+
+cargarFotografia(0, true);
+
+setInterval(function() {
+
+    if (cambiando) return;
+
+    cambiando = true;
+
+    cargarFotografia(
+        (indice + 1) % fotografias.length
+    );
+
+}, 7000);
+
+
+/* MÚSICA */
+
+let reproductor;
+let musicaActiva = false;
+
+function onYouTubeIframeAPIReady() {
+
+    reproductor = new YT.Player("reproductor", {
+        height: "1",
+        width: "1",
+        videoId: "y5x_W6RKKDY",
+
+        playerVars: {
+            autoplay: 0,
+            controls: 0,
+            loop: 1,
+            playlist: "y5x_W6RKKDY"
+        }
+    });
+}
+
+function alternarMusica() {
+
+    const boton = document.getElementById("botonMusica");
+
+    if (!reproductor || !reproductor.playVideo) {
+        boton.textContent = "♫ CARGANDO MÚSICA...";
+        return;
+    }
+
+    if (!musicaActiva) {
+
+        reproductor.playVideo();
+        musicaActiva = true;
+        boton.textContent = "Ⅱ DETENER MÚSICA";
+
+    } else {
+
+        reproductor.stopVideo();
+        musicaActiva = false;
+        boton.textContent = "♫ ESCUCHAR MÚSICA";
+    }
+}
+
+const etiqueta = document.createElement("script");
+etiqueta.src = "https://www.youtube.com/iframe_api";
+document.head.appendChild(etiqueta);
+
+</script>
+
+</body>
+</html>
