@@ -165,36 +165,39 @@ footer {
     UNA CIUDAD · UNA FE · UNA PASIÓN
 </footer>
 
-<div id="reproductor" style="position:absolute;left:-9999px;top:-9999px;"></div>
+<div id="reproductor"
+     style="position:absolute;left:-9999px;top:-9999px;">
+</div>
 
 <script>
+
+/* GALERÍA DE FOTOGRAFÍAS */
 
 const fotografias = [
 
     {
         nombre: "Nuestro Padre Jesús Orando en el Huerto",
-        url: "image_a3930d01.jpg"
+        url: "./image_a3930d01.jpg"
     },
 
     {
         nombre: "María Santísima de la Confortación",
-        url: "image_e9cf50b4.jpg"
+        url: "./image_e9cf50b4.jpg"
     },
 
     {
         nombre: "Nuestro Señor Ecce Homo",
-        url: "image_50c510b6.jpg"
+        url: "./image_50c510b6.jpg"
     },
 
     {
         nombre: "Nuestra Señora del Mayor Dolor",
-        url: "image_fa77875c.jpg"
+        url: "./image_fa77875c.jpg"
     },
 
     {
         nombre: "Nuestro Señor Jesucristo de la Esperanza",
-        url: "image_66b50382.jpg
-"
+        url: "./image_66b50382.jpg"
     },
 
     {
@@ -204,32 +207,32 @@ const fotografias = [
 
     {
         nombre: "Sagrada Lanzada de Nuestro Señor Jesucristo",
-        url: "image_4ad197a0.jpg"
+        url: "./image_4ad197a0.jpg"
     },
 
     {
         nombre: "María Santísima de Gracia y Esperanza",
-        url: "image_c77d562c.jpg"
+        url: "./image_c77d562c.jpg"
     },
 
     {
         nombre: "Nuestro Padre Jesús de la Redención",
-        url: "image_6c9a14fc.jpg"
+        url: "./image_6c9a14fc.jpg"
     },
 
     {
         nombre: "María Santísima Madre de la Iglesia",
-        url: "image_8811be5f.jpg"
+        url: "./image_8811be5f.jpg"
     },
 
     {
         nombre: "Santísimo Cristo de la Humildad y Paciencia",
-        url: "image_44f26123.jpg"
+        url: "./image_44f26123.jpg"
     },
 
     {
         nombre: "Nuestra Señora de la Trinidad",
-        url: "image_873be025.jpg"
+        url: "./image_873be025.jpg"
     }
 
 ];
@@ -316,13 +319,15 @@ let musicaActiva = false;
 function onYouTubeIframeAPIReady() {
 
     reproductor = new YT.Player("reproductor", {
-        height: "1",
-        width: "1",
+        height: "200",
+        width: "200",
+
         videoId: "cXmaXSzPlt4",
 
         playerVars: {
             autoplay: 0,
             controls: 0,
+            playsinline: 1,
             loop: 1,
             playlist: "cXmaXSzPlt4"
         }
@@ -346,7 +351,7 @@ function alternarMusica() {
 
     } else {
 
-        reproductor.stopVideo();
+        reproductor.pauseVideo();
         musicaActiva = false;
         boton.textContent = "♫ ESCUCHAR MÚSICA";
     }
@@ -360,5 +365,7 @@ document.head.appendChild(etiqueta);
 
 </body>
 </html>
+
+
 
 
