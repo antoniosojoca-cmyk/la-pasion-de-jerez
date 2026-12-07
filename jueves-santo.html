@@ -1,0 +1,319 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jueves Santo | La Pasión de Jerez</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #000;
+    color: #e8e0d1;
+    font-family: Georgia, serif;
+    min-height: 100vh;
+    text-align: center;
+}
+
+header {
+    padding: 28px 15px 12px;
+}
+
+h1 {
+    color: #d4b574;
+    font-size: clamp(27px, 5vw, 42px);
+    font-weight: normal;
+    letter-spacing: 3px;
+}
+
+.subtitulo {
+    color: #c9b991;
+    font-size: 15px;
+    margin-top: 10px;
+    letter-spacing: 2px;
+}
+
+.volver {
+    display: inline-block;
+    color: #d4b574;
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 1px;
+    margin: 12px 0 18px;
+}
+
+.volver:hover {
+    color: #fff;
+}
+
+.galeria {
+    width: 100%;
+    min-height: 65vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 5px 10px;
+}
+
+.fotografia {
+    display: block;
+    max-width: 96vw;
+    max-height: 74vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    opacity: 0;
+    transition: opacity 1.2s ease;
+    filter: brightness(1.08) contrast(1.12) saturate(1.08);
+}
+
+.fotografia.horizontal {
+    width: 96vw;
+    max-width: 1450px;
+    height: auto;
+    max-height: 74vh;
+}
+
+.fotografia.vertical {
+    width: auto;
+    height: 74vh;
+    max-width: 96vw;
+}
+
+.nombre {
+    color: #d4b574;
+    font-size: clamp(18px, 3vw, 25px);
+    padding: 15px 12px 8px;
+    min-height: 55px;
+}
+
+.contador {
+    color: #a99a78;
+    font-size: 13px;
+    padding-bottom: 12px;
+}
+
+.boton-musica {
+    background: transparent;
+    border: 1px solid #8e784d;
+    color: #d4b574;
+    padding: 11px 22px;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    margin: 12px 0 25px;
+}
+
+.boton-musica:hover {
+    background: #211b10;
+}
+
+#reproductor {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    left: -100px;
+}
+
+@media (max-width: 600px) {
+    .galeria {
+        min-height: 58vh;
+    }
+
+    .fotografia.vertical {
+        height: 65vh;
+    }
+
+    .fotografia.horizontal {
+        max-height: 65vh;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>JUEVES SANTO</h1>
+    <div class="subtitulo">LA PASIÓN DE JEREZ</div>
+    <a class="volver" href="index.html">← VOLVER A LA PORTADA</a>
+</header>
+
+<main>
+    <div class="galeria">
+        <img id="fotografia" class="fotografia" src="" alt="Fotografía de la Semana Santa de Jerez">
+    </div>
+
+    <div class="nombre" id="nombre"></div>
+    <div class="contador" id="contador"></div>
+
+    <button class="boton-musica" id="botonMusica" onclick="alternarMusica()">
+        ♫ ESCUCHAR MÚSICA
+    </button>
+</main>
+
+<div id="reproductor"></div>
+
+<script>
+const fotografias = [
+    {
+        nombre: "Nuestro Padre Jesús Orando en el Huerto",
+        url: "https://www.uniondehermandades.com/wp-content/uploads/2018/12/1-5.jpg"
+    },
+    {
+        nombre: "María Santísima de la Confortación",
+        url: "https://www.uniondehermandades.com/wp-content/uploads/2018/12/2-5.jpg"
+    },
+    {
+        nombre: "Nuestro Señor Ecce Homo",
+        url: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQh98TebFcl5WETq3KSHuIiEIrWbn0g4_hvz3NvuMyjbg&s=10"
+    },
+    {
+        nombre: "Nuestra Señora del Mayor Dolor",
+        url: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRkikT_Od0XgBkQC5OnsIF-A_VbcsFP2fCHTQoYuhXGNg&s=10"
+    },
+    {
+        nombre: "Nuestro Señor Jesucristo de la Esperanza",
+        url: "https://www.jerez.es/fileadmin/_processed_/d/a/csm_Titular1VeraCruz_752ba11952.jpg"
+    },
+    {
+        nombre: "Nuestra Señora de las Lágrimas",
+        url: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRUaHQaec17bobhUdUisIjmS-xAqOplPJrkkDTPrxIYcw&s=10"
+    },
+    {
+        nombre: "Sagrada Lanzada de Nuestro Señor Jesucristo",
+        url: "https://www.uniondehermandades.com/wp-content/uploads/2018/12/1-6.jpg"
+    },
+    {
+        nombre: "María Santísima de Gracia y Esperanza",
+        url: "https://www.uniondehermandades.com/wp-content/uploads/2018/12/2-6.jpg"
+    },
+    {
+        nombre: "Nuestro Padre Jesús de la Redención",
+        url: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQt9tp0nqiHzuwdNZEp-BXKkcrKcsoqwdcDayTNcnHXfA&s=10"
+    },
+    {
+        nombre: "María Santísima Madre de la Iglesia",
+        url: "https://www.uniondehermandades.com/wp-content/uploads/2018/12/3-4.jpg"
+    },
+    {
+        nombre: "Santísimo Cristo de la Humildad y Paciencia",
+        url: "https://www.uniondehermandades.com/wp-content/uploads/2018/11/4-17.jpg"
+    },
+    {
+        nombre: "Nuestra Señora de la Trinidad",
+        url: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRr6aeR9d9Bm58HuTtceuUBn4KfssnIruR54YZYXIcQtQ&s=10"
+    }
+];
+
+const imagen = document.getElementById("fotografia");
+const nombre = document.getElementById("nombre");
+const contador = document.getElementById("contador");
+
+let indiceActual = -1;
+
+function mostrarFotografia(posicion, intentos = 0) {
+    if (intentos >= fotografias.length) {
+        nombre.textContent = "No se han podido cargar las fotografías.";
+        contador.textContent = "Comprueba las direcciones de las imágenes.";
+        return;
+    }
+
+    const posicionReal = (posicion + intentos) % fotografias.length;
+    const foto = fotografias[posicionReal];
+    const precarga = new Image();
+
+    imagen.style.opacity = 0;
+
+    precarga.onload = function() {
+        indiceActual = posicionReal;
+
+        imagen.onload = function() {
+            if (imagen.naturalHeight > imagen.naturalWidth) {
+                imagen.className = "fotografia vertical";
+            } else {
+                imagen.className = "fotografia horizontal";
+            }
+
+            nombre.textContent = foto.nombre;
+            contador.textContent =
+                "FOTOGRAFÍA " + (indiceActual + 1) + " DE " + fotografias.length;
+
+            setTimeout(function() {
+                imagen.style.opacity = 1;
+            }, 100);
+        };
+
+        imagen.src = foto.url;
+    };
+
+    precarga.onerror = function() {
+        mostrarFotografia(posicion, intentos + 1);
+    };
+
+    precarga.src = foto.url;
+}
+
+function siguienteFotografia() {
+    mostrarFotografia((indiceActual + 1) % fotografias.length);
+}
+
+mostrarFotografia(0);
+
+// Cambio automático cada siete segundos
+setInterval(siguienteFotografia, 7000);
+
+
+// MÚSICA
+let reproductor;
+let musicaActiva = false;
+
+function onYouTubeIframeAPIReady() {
+    reproductor = new YT.Player("reproductor", {
+        height: "1",
+        width: "1",
+        videoId: "cXmaXSzPlt4",
+        playerVars: {
+            autoplay: 0,
+            controls: 0,
+            loop: 1,
+            playlist: "cXmaXSzPlt4"
+        }
+    });
+}
+
+function alternarMusica() {
+    const boton = document.getElementById("botonMusica");
+
+    if (!reproductor || !reproductor.playVideo) {
+        boton.textContent = "♫ CARGANDO MÚSICA...";
+        return;
+    }
+
+    if (!musicaActiva) {
+        reproductor.playVideo();
+        musicaActiva = true;
+        boton.textContent = "Ⅱ DETENER MÚSICA";
+    } else {
+        reproductor.stopVideo();
+        musicaActiva = false;
+        boton.textContent = "♫ ESCUCHAR MÚSICA";
+    }
+}
+
+const etiqueta = document.createElement("script");
+etiqueta.src = "https://www.youtube.com/iframe_api";
+document.head.appendChild(etiqueta);
+
+</script>
+
+</body>
+</html>
