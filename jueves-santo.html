@@ -15,121 +15,117 @@
 
 body {
     background: #000;
-    color: #e8e0d1;
+    color: #e8dfce;
     font-family: Georgia, serif;
     min-height: 100vh;
     text-align: center;
+    overflow-x: hidden;
 }
 
 header {
-    padding: 28px 15px 12px;
+    padding: 25px 15px 12px;
 }
 
 h1 {
     color: #d4b574;
-    font-size: clamp(27px, 5vw, 42px);
+    font-size: clamp(26px, 4vw, 42px);
     font-weight: normal;
-    letter-spacing: 3px;
+    letter-spacing: 4px;
+    margin-bottom: 12px;
 }
 
 .subtitulo {
-    color: #c9b991;
+    color: #c8b994;
     font-size: 15px;
-    margin-top: 10px;
     letter-spacing: 2px;
 }
 
 .volver {
     display: inline-block;
+    margin-top: 20px;
     color: #d4b574;
     text-decoration: none;
-    font-size: 13px;
-    letter-spacing: 1px;
-    margin: 12px 0 18px;
+    font-size: 14px;
+    letter-spacing: 2px;
 }
 
-.volver:hover {
-    color: #fff;
-}
-
-.galeria {
+main {
     width: 100%;
-    min-height: 65vh;
+    padding: 15px 10px 30px;
+}
+
+.nombre-imagen {
+    color: #d4b574;
+    font-size: clamp(19px, 3vw, 27px);
+    font-weight: normal;
+    margin: 10px auto 15px;
+    min-height: 32px;
+}
+
+.marco-fotografia {
+    width: 100%;
+    min-height: 55vh;
     display: flex;
-    justify-content: center;
     align-items: center;
-    padding: 5px 10px;
+    justify-content: center;
+    background: #000;
+    overflow: hidden;
 }
 
 .fotografia {
     display: block;
-    max-width: 96vw;
-    max-height: 74vh;
-    width: auto;
-    height: auto;
     object-fit: contain;
-    opacity: 0;
+    object-position: center;
+    opacity: 1;
     transition: opacity 1.2s ease;
+    background: transparent;
     filter: brightness(1.08) contrast(1.12) saturate(1.08);
+}
+
+.fotografia.vertical {
+    height: 75vh;
+    max-height: 900px;
+    width: auto;
+    max-width: 96vw;
 }
 
 .fotografia.horizontal {
     width: 96vw;
-    max-width: 1450px;
+    max-width: 1500px;
     height: auto;
-    max-height: 74vh;
+    max-height: 75vh;
 }
 
-.fotografia.vertical {
-    width: auto;
-    height: 74vh;
-    max-width: 96vw;
+.fotografia.oculta {
+    opacity: 0;
 }
 
-.nombre {
-    color: #d4b574;
-    font-size: clamp(18px, 3vw, 25px);
-    padding: 15px 12px 8px;
-    min-height: 55px;
+.controles {
+    margin: 22px auto 30px;
 }
 
-.contador {
-    color: #a99a78;
-    font-size: 13px;
-    padding-bottom: 12px;
-}
-
-.boton-musica {
+button {
     background: transparent;
-    border: 1px solid #8e784d;
+    border: 1px solid #a88b53;
     color: #d4b574;
-    padding: 11px 22px;
+    padding: 12px 23px;
     font-family: Georgia, serif;
     font-size: 13px;
-    letter-spacing: 1px;
+    letter-spacing: 2px;
     cursor: pointer;
-    margin: 12px 0 25px;
 }
 
-.boton-musica:hover {
-    background: #211b10;
-}
-
-#reproductor {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    left: -100px;
+footer {
+    color: #81765f;
+    font-size: 12px;
+    letter-spacing: 2px;
+    padding: 15px;
 }
 
 @media (max-width: 600px) {
-    .galeria {
-        min-height: 58vh;
-    }
-
     .fotografia.vertical {
-        height: 65vh;
+        height: 68vh;
+        max-width: 96vw;
     }
 
     .fotografia.horizontal {
@@ -143,144 +139,186 @@ h1 {
 
 <header>
     <h1>JUEVES SANTO</h1>
-    <div class="subtitulo">LA PASIÓN DE JEREZ</div>
+    <p class="subtitulo">La Pasión de Jerez</p>
     <a class="volver" href="index.html">← VOLVER A LA PORTADA</a>
 </header>
 
 <main>
-    <div class="galeria">
-        <img id="fotografia" class="fotografia" src="" alt="Fotografía de la Semana Santa de Jerez">
+
+    <h2 class="nombre-imagen" id="nombreImagen">
+        Nuestro Padre Jesús Orando en el Huerto
+    </h2>
+
+    <div class="marco-fotografia">
+        <img id="fotografia" class="fotografia" alt="">
     </div>
 
-    <div class="nombre" id="nombre"></div>
-    <div class="contador" id="contador"></div>
+    <div class="controles">
+        <button id="botonMusica" onclick="alternarMusica()">
+            ♫ ESCUCHAR MÚSICA
+        </button>
+    </div>
 
-    <button class="boton-musica" id="botonMusica" onclick="alternarMusica()">
-        ♫ ESCUCHAR MÚSICA
-    </button>
 </main>
 
-<div id="reproductor"></div>
+<footer>
+    UNA CIUDAD · UNA FE · UNA PASIÓN
+</footer>
+
+<div id="reproductor" style="position:absolute;left:-9999px;top:-9999px;"></div>
 
 <script>
+
 const fotografias = [
+
     {
         nombre: "Nuestro Padre Jesús Orando en el Huerto",
         url: "https://www.uniondehermandades.com/wp-content/uploads/2018/12/1-5.jpg"
     },
+
     {
         nombre: "María Santísima de la Confortación",
         url: "https://www.uniondehermandades.com/wp-content/uploads/2018/12/2-5.jpg"
     },
+
     {
         nombre: "Nuestro Señor Ecce Homo",
         url: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQh98TebFcl5WETq3KSHuIiEIrWbn0g4_hvz3NvuMyjbg&s=10"
     },
+
     {
         nombre: "Nuestra Señora del Mayor Dolor",
         url: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRkikT_Od0XgBkQC5OnsIF-A_VbcsFP2fCHTQoYuhXGNg&s=10"
     },
+
     {
         nombre: "Nuestro Señor Jesucristo de la Esperanza",
         url: "https://www.jerez.es/fileadmin/_processed_/d/a/csm_Titular1VeraCruz_752ba11952.jpg"
     },
+
     {
         nombre: "Nuestra Señora de las Lágrimas",
         url: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRUaHQaec17bobhUdUisIjmS-xAqOplPJrkkDTPrxIYcw&s=10"
     },
+
     {
         nombre: "Sagrada Lanzada de Nuestro Señor Jesucristo",
         url: "https://www.uniondehermandades.com/wp-content/uploads/2018/12/1-6.jpg"
     },
+
     {
         nombre: "María Santísima de Gracia y Esperanza",
         url: "https://www.uniondehermandades.com/wp-content/uploads/2018/12/2-6.jpg"
     },
+
     {
         nombre: "Nuestro Padre Jesús de la Redención",
-        url: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQt9tp0nqiHzuwdNZEp-BXKkcrKcsoqwdcDayTNcnHXfA&s=10"
+        url: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQt9tp0nqiHzuwdNZEp-BXKkcrKcsoqwdcDa yTNcnHXfA&s=10"
     },
+
     {
         nombre: "María Santísima Madre de la Iglesia",
         url: "https://www.uniondehermandades.com/wp-content/uploads/2018/12/3-4.jpg"
     },
+
     {
         nombre: "Santísimo Cristo de la Humildad y Paciencia",
         url: "https://www.uniondehermandades.com/wp-content/uploads/2018/11/4-17.jpg"
     },
+
     {
         nombre: "Nuestra Señora de la Trinidad",
         url: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRr6aeR9d9Bm58HuTtceuUBn4KfssnIruR54YZYXIcQtQ&s=10"
     }
+
 ];
 
-const imagen = document.getElementById("fotografia");
-const nombre = document.getElementById("nombre");
-const contador = document.getElementById("contador");
+let indice = 0;
+let cambiando = false;
 
-let indiceActual = -1;
+const fotografia = document.getElementById("fotografia");
+const nombreImagen = document.getElementById("nombreImagen");
 
-function mostrarFotografia(posicion, intentos = 0) {
+function cargarFotografia(posicion, primera = false, intentos = 0) {
+
     if (intentos >= fotografias.length) {
-        nombre.textContent = "No se han podido cargar las fotografías.";
-        contador.textContent = "Comprueba las direcciones de las imágenes.";
+        nombreImagen.textContent = "No se han podido cargar las fotografías";
+        cambiando = false;
         return;
     }
 
-    const posicionReal = (posicion + intentos) % fotografias.length;
-    const foto = fotografias[posicionReal];
-    const precarga = new Image();
+    const nueva = new Image();
 
-    imagen.style.opacity = 0;
+    nueva.onload = function() {
 
-    precarga.onload = function() {
-        indiceActual = posicionReal;
+        if (!primera) {
+            fotografia.classList.add("oculta");
+        }
 
-        imagen.onload = function() {
-            if (imagen.naturalHeight > imagen.naturalWidth) {
-                imagen.className = "fotografia vertical";
+        setTimeout(function() {
+
+            indice = posicion;
+
+            fotografia.src = nueva.src;
+            fotografia.alt = fotografias[indice].nombre;
+
+            if (nueva.naturalWidth > nueva.naturalHeight) {
+                fotografia.classList.remove("vertical");
+                fotografia.classList.add("horizontal");
             } else {
-                imagen.className = "fotografia horizontal";
+                fotografia.classList.remove("horizontal");
+                fotografia.classList.add("vertical");
             }
 
-            nombre.textContent = foto.nombre;
-            contador.textContent =
-                "FOTOGRAFÍA " + (indiceActual + 1) + " DE " + fotografias.length;
+            nombreImagen.textContent = fotografias[indice].nombre;
+            fotografia.classList.remove("oculta");
 
-            setTimeout(function() {
-                imagen.style.opacity = 1;
-            }, 100);
-        };
+            cambiando = false;
 
-        imagen.src = foto.url;
+        }, primera ? 0 : 1200);
     };
 
-    precarga.onerror = function() {
-        mostrarFotografia(posicion, intentos + 1);
+    nueva.onerror = function() {
+
+        console.warn("No se pudo cargar: " + fotografias[posicion].url);
+
+        cargarFotografia(
+            (posicion + 1) % fotografias.length,
+            primera,
+            intentos + 1
+        );
     };
 
-    precarga.src = foto.url;
+    nueva.src = fotografias[posicion].url;
 }
 
-function siguienteFotografia() {
-    mostrarFotografia((indiceActual + 1) % fotografias.length);
-}
+cargarFotografia(0, true);
 
-mostrarFotografia(0);
+setInterval(function() {
 
-// Cambio automático cada siete segundos
-setInterval(siguienteFotografia, 7000);
+    if (cambiando) return;
+
+    cambiando = true;
+
+    cargarFotografia(
+        (indice + 1) % fotografias.length
+    );
+
+}, 7000);
 
 
-// MÚSICA
+/* MÚSICA */
+
 let reproductor;
 let musicaActiva = false;
 
 function onYouTubeIframeAPIReady() {
+
     reproductor = new YT.Player("reproductor", {
         height: "1",
         width: "1",
         videoId: "cXmaXSzPlt4",
+
         playerVars: {
             autoplay: 0,
             controls: 0,
@@ -291,6 +329,7 @@ function onYouTubeIframeAPIReady() {
 }
 
 function alternarMusica() {
+
     const boton = document.getElementById("botonMusica");
 
     if (!reproductor || !reproductor.playVideo) {
@@ -299,10 +338,13 @@ function alternarMusica() {
     }
 
     if (!musicaActiva) {
+
         reproductor.playVideo();
         musicaActiva = true;
         boton.textContent = "Ⅱ DETENER MÚSICA";
+
     } else {
+
         reproductor.stopVideo();
         musicaActiva = false;
         boton.textContent = "♫ ESCUCHAR MÚSICA";
@@ -317,3 +359,5 @@ document.head.appendChild(etiqueta);
 
 </body>
 </html>
+
+
