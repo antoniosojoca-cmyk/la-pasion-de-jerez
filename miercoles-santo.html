@@ -165,64 +165,65 @@ footer {
     UNA CIUDAD · UNA FE · UNA PASIÓN
 </footer>
 
-<div id="reproductor" style="position:absolute;left:-9999px;top:-9999px;"></div>
+<div id="reproductor"
+     style="position:absolute;left:-9999px;top:-9999px;">
+</div>
 
 <script>
+
+/* GALERÍA DE FOTOGRAFÍAS */
 
 const fotografias = [
 
     {
         nombre: "Nuestro Padre Jesús del Prendimiento",
-        url: "image_eb73bb14.jpg"
+        url: "./image_eb73bb14.jpg"
     },
 
     {
         nombre: "María Santísima del Desamparo",
-        url: "image_c2d1deb.jpg"
+        url: "./image_c2d1deb.jpg"
     },
 
     {
         nombre: "Nuestro Señor de la Sagrada Flagelación",
-        url: "image_b376bec8.jpg"
+        url: "./image_b376bec8.jpg"
     },
 
     {
         nombre: "Nuestra Señora de la Amargura",
-        url: "image_708699da.jpg"
+        url: "./image_708699da.jpg"
     },
 
     {
         nombre: "Nuestro Padre Jesús en sus Tres Caídas",
-        url: "image_246df891.jpg"
+        url: "./image_246df891.jpg"
     },
 
     {
         nombre: "María Santísima de los Dolores",
-        url: "image_3a9c9ba8.jpg"
+        url: "./image_3a9c9ba8.jpg"
     },
 
     {
         nombre: "Nuestro Padre Jesús Soberano Poder",
-        url: "image_fb345de.jpg"
+        url: "./image_fb345de.jpg"
     },
 
     {
         nombre: "María Santísima de las Mercedes",
-        url: "image_ce8538b2 (1).jpg"
+        url: "./image_ce8538b2%20(1).jpg"
     },
 
     {
         nombre: "Nuestro Señor del Amparo",
-        url: "image_66d6ca7f.jpg"
+        url: "./image_66d6ca7f.jpg"
     },
 
-  
-        {
+    {
         nombre: "María Santísima del Consuelo",
-        url: "image_789cca6c.jpg"
+        url: "./image_789cca6c.jpg"
     }
-
-];
 
 ];
 
@@ -308,13 +309,15 @@ let musicaActiva = false;
 function onYouTubeIframeAPIReady() {
 
     reproductor = new YT.Player("reproductor", {
-        height: "1",
-        width: "1",
+        height: "200",
+        width: "200",
+
         videoId: "y5x_W6RKKDY",
 
         playerVars: {
             autoplay: 0,
             controls: 0,
+            playsinline: 1,
             loop: 1,
             playlist: "y5x_W6RKKDY"
         }
@@ -338,7 +341,7 @@ function alternarMusica() {
 
     } else {
 
-        reproductor.stopVideo();
+        reproductor.pauseVideo();
         musicaActiva = false;
         boton.textContent = "♫ ESCUCHAR MÚSICA";
     }
@@ -352,5 +355,7 @@ document.head.appendChild(etiqueta);
 
 </body>
 </html>
+
+
 
 
